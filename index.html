@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yogesh — Shopify &amp; Hydrogen Developer</title>
+  <meta
+    name="description"
+    content="Shopify & Hydrogen Developer (Liquid, React, TypeScript) building fast, high-converting D2C storefronts, custom themes, and conversion tracking."
+  />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090B10',
+            surface: '#12151E',
+            emeraldAccent: '#10B981',
+            indigoAccent: '#6366F1',
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            glowEmerald: '0 0 40px -10px rgba(16, 185, 129, 0.35)',
+            glowIndigo: '0 0 40px -10px rgba(99, 102, 241, 0.35)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-base: #090b10;
+      --card-bg: rgba(18, 21, 30, 0.78);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --emerald: #10b981;
+      --indigo: #6366f1;
+    }
+
+    html {
+      background-color: var(--bg-base);
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+
+    /* Subtle architectural grid background */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 55%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 55%, transparent 100%);
+    }
+
+    /* Glassmorphic Card */
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 280ms ease,
+                  box-shadow 280ms ease,
+                  background-color 280ms ease;
+    }
+
+    .glass-card-hover:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+      transform: translateY(-3px);
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75), 0 0 32px -14px rgba(99, 102, 241, 0.25);
+    }
+
+    /* Nav glass bar */
+    .glass-nav {
+      background: rgba(9, 11, 16, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Service tab transitions */
+    .tab-panel {
+      display: none;
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .tab-panel.is-active {
+      display: block;
+      animation: panelFadeIn 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes panelFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .tab-panel.is-active {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+      .glass-card-hover:hover {
+        transform: none;
+      }
+    }
+
+    /* Subtle gradient text */
+    .text-gradient {
+      background: linear-gradient(135deg, #ffffff 15%, #a5b4fc 60%, #34d399 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090b10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e2433;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#090B10] text-slate-100 selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Ambient Background Glows -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="absolute inset-0 bg-grid-pattern"></div>
+    <div
+      class="absolute -top-40 left-1/2 h-[520px] w-[760px] -translate-x-1/2 rounded-full opacity-25 blur-[130px]"
+      style="background: radial-gradient(circle, rgba(99,102,241,0.55) 0%, rgba(16,185,129,0.28) 50%, transparent 75%);"
+    ></div>
+    <div
+      class="absolute bottom-0 right-0 h-[420px] w-[520px] translate-x-1/4 translate-y-1/4 rounded-full opacity-15 blur-[130px]"
+      style="background: radial-gradient(circle, rgba(16,185,129,0.55) 0%, transparent 70%);"
+    ></div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="glass-nav sticky top-0 z-40">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand -->
+      <a href="#hero" class="group flex items-center gap-2.5 focus:outline-none">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-[#12151E] font-display text-sm font-bold text-white shadow-inner transition-colors group-hover:border-emerald-500/50">
+          Y<span class="text-emerald-400">.</span>
+        </span>
+        <div class="leading-tight">
+          <span class="block font-display text-sm font-bold tracking-tight text-white">Yogesh</span>
+          <span class="block text-[11px] font-medium text-slate-400">Shopify &amp; Hydrogen Dev</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-1 md:flex">
+        <a href="#services" data-nav-link class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-slate-400 transition-colors hover:text-white">Services</a>
+        <a href="#work" data-nav-link class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-slate-400 transition-colors hover:text-white">Work</a>
+        <a href="#process" data-nav-link class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-slate-400 transition-colors hover:text-white">Process</a>
+        <a href="#why-me" data-nav-link class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-slate-400 transition-colors hover:text-white">Why Me</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2.5">
+        <a
+          href="#contact"
+          class="hidden rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-300 transition-all hover:border-emerald-400/60 hover:bg-emerald-500/20 sm:inline-flex sm:items-center sm:gap-1.5"
+        >
+          <span>Start a Project</span>
+          <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-[#12151E] text-slate-300 transition-colors hover:text-white md:hidden"
+        >
+          <svg id="menu-icon-open" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden border-t border-white/5 bg-[#090B10]/95 px-4 py-4 md:hidden">
+      <div class="flex flex-col space-y-1">
+        <a href="#services" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">Services</a>
+        <a href="#work" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">Featured Work</a>
+        <a href="#process" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">3-Step Process</a>
+        <a href="#why-me" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">Why Clients Work With Me</a>
+        <a href="#contact" class="mobile-nav-link mt-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-center text-sm font-semibold text-slate-950">Ready to Upgrade? Let’s Talk</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         SECTION 1: HERO SECTION (Above the Fold)
+         ========================================================= -->
+    <section id="hero" class="relative pt-14 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-4xl text-center">
+          <!-- Availability Badge with Pulsing Green Dot -->
+          <div class="mb-7 inline-flex items-center gap-2.5 rounded-full border border-emerald-500/25 bg-[#12151E]/90 px-4 py-1.5 text-xs font-medium text-emerald-300 shadow-sm backdrop-blur-md">
+            <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+            </span>
+            <span>Available for New Shopify Projects</span>
+          </div>
+
+          <!-- Bold Headline -->
+          <h1 class="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.75rem] lg:leading-[1.08]">
+            I Build Fast, High-Converting <span class="text-gradient">Shopify &amp; Hydrogen</span> Stores.
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            Shopify Developer (Liquid, React, TypeScript) with hands-on experience building real D2C fashion brands. Clean code, mobile-first UX, and tracking that converts.
+          </p>
+
+          <!-- Two Primary CTA Buttons -->
+          <div class="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row sm:gap-4">
+            <a
+              href="#work"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-glowEmerald transition-all hover:-translate-y-0.5 hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-[#090B10] sm:w-auto"
+            >
+              <span>Explore My Work</span>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 3a.75.75 0 01.75.75v10.638l3.96-4.158a.75.75 0 111.08 1.04l-5.25 5.5a.75.75 0 01-1.08 0l-5.25-5.5a.75.75 0 111.08-1.04l3.96 4.158V3.75A.75.75 0 0110 3z" clip-rule="evenodd" />
+              </svg>
+            </a>
+
+            <a
+              href="#process"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/12 bg-[#12151E]/90 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-indigo-400/50 hover:bg-[#171B27] focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 focus:ring-offset-[#090B10] sm:w-auto"
+            >
+              <span>How I Work</span>
+              <svg class="h-4 w-4 text-indigo-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Minimal Stack Strip -->
+          <div class="mt-12 flex flex-wrap items-center justify-center gap-2.5 text-xs text-slate-400">
+            <span class="rounded-lg border border-white/8 bg-[#12151E]/70 px-3 py-1.5 font-medium text-slate-300">Shopify Liquid</span>
+            <span class="rounded-lg border border-white/8 bg-[#12151E]/70 px-3 py-1.5 font-medium text-slate-300">Hydrogen &amp; Oxygen</span>
+            <span class="rounded-lg border border-white/8 bg-[#12151E]/70 px-3 py-1.5 font-medium text-slate-300">React &amp; TypeScript</span>
+            <span class="rounded-lg border border-white/8 bg-[#12151E]/70 px-3 py-1.5 font-medium text-slate-300">Meta CAPI &amp; Pixel</span>
+            <span class="rounded-lg border border-white/8 bg-[#12151E]/70 px-3 py-1.5 font-medium text-slate-300">Klaviyo Flows</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: INTERACTIVE SERVICES SWITCHER
+         ========================================================= -->
+    <section id="services" class="py-16 sm:py-20 lg:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="reveal mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400">Capabilities</p>
+            <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              How I Help Brands Scale on Shopify
+            </h2>
+          </div>
+          <p class="max-w-md text-sm leading-relaxed text-slate-400">
+            Click a focus area below to explore deliverables, technical depth, and how we can ship your next store upgrade.
+          </p>
+        </div>
+
+        <!-- Tab Switcher Controls -->
+        <div
+          role="tablist"
+          aria-label="Shopify Development Services"
+          class="reveal mb-6 grid grid-cols-1 gap-2.5 rounded-2xl border border-white/8 bg-[#12151E]/85 p-2 backdrop-blur-md sm:grid-cols-3"
+        >
+          <button
+            type="button"
+            role="tab"
+            id="tab-setup"
+            aria-selected="true"
+            aria-controls="panel-setup"
+            data-tab-target="setup"
+            class="service-tab flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-emerald-500/20 to-indigo-500/20 px-4 py-3.5 text-sm font-semibold text-white ring-1 ring-emerald-400/40 transition-all focus:outline-none"
+          >
+            <span class="flex h-6 w-6 items-center justify-center rounded-md bg-emerald-500/20 text-xs font-bold text-emerald-300">01</span>
+            <span>Store Setup &amp; Redesign</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="tab-custom"
+            aria-selected="false"
+            aria-controls="panel-custom"
+            data-tab-target="custom"
+            class="service-tab flex items-center justify-center gap-2.5 rounded-xl px-4 py-3.5 text-sm font-semibold text-slate-400 transition-all hover:bg-white/[0.04] hover:text-white focus:outline-none"
+          >
+            <span class="flex h-6 w-6 items-center justify-center rounded-md bg-white/5 text-xs font-bold text-slate-400">02</span>
+            <span>Custom Dev &amp; Hydrogen</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="tab-tracking"
+            aria-selected="false"
+            aria-controls="panel-tracking"
+            data-tab-target="tracking"
+            class="service-tab flex items-center justify-center gap-2.5 rounded-xl px-4 py-3.5 text-sm font-semibold text-slate-400 transition-all hover:bg-white/[0.04] hover:text-white focus:outline-none"
+          >
+            <span class="flex h-6 w-6 items-center justify-center rounded-md bg-white/5 text-xs font-bold text-slate-400">03</span>
+            <span>Bug Fixes &amp; Tracking</span>
+          </button>
+        </div>
+
+        <!-- Tab Panels Container -->
+        <div class="reveal glass-card rounded-3xl p-6 sm:p-8 lg:p-10">
+          <!-- Panel 1: Store Setup & Redesign -->
+          <div id="panel-setup" role="tabpanel" aria-labelledby="tab-setup" class="tab-panel is-active">
+            <div class="grid items-center gap-8 lg:grid-cols-12">
+              <div class="lg:col-span-7">
+                <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+                  Conversion-Focused Storefronts
+                </div>
+                <h3 class="mt-4 font-display text-2xl font-bold text-white sm:text-3xl">
+                  Store Setup &amp; Redesign
+                </h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                  Launch a sharp, trustworthy brand presence or refresh an existing storefront so mobile shoppers glide seamlessly from discovery to checkout.
+                </p>
+
+                <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+                  <li class="flex items-start gap-2.5 text-sm text-slate-200">
+                    <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Theme customization &amp; brand identity alignment</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sm text-slate-200">
+                    <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Mobile-first UX &amp; thumb-friendly navigation</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sm text-slate-200">
+                    <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                    </svg>
+                    <span>High-converting product pages (PDPs) &amp; cart drawers</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sm text-slate-200">
+                    <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                    </svg>
+                    <span>India &amp; Global payment, COD, and shipping setup</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="lg:col-span-5">
+                <div class="rounded-2xl border border-white/10 bg-[#090B10]/80 p-5">
+                  <div class="flex items-center justify-between border-b border-white/8 pb-3">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Scope Snapshot</span>
+                    <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">Ready to Sell</span>
+                  </div>
+                  <div class="mt-4 space-y-3.5 text-sm">
+                    <div>
+                      <p class="text-xs text-slate-400">Ideal For</p>
+                      <p class="mt-0.5 font-medium text-white">New D2C launches &amp; outdated themes losing mobile traffic</p>
+                    </div>
+                    <div>
+                      <p class="text-xs text-slate-400">Key Integrations</p>
+                      <p class="mt-0.5 font-medium text-slate-200">Shopify OS 2.0, Razorpay / Stripe, Shiprocket, Shopify Markets</p>
+                    </div>
+                    <div>
+                      <p class="text-xs text-slate-400">Primary Outcome</p>
+                      <p class="mt-0.5 font-medium text-emerald-300">Cleaner brand trust &amp; frictionless add-to-cart flow</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Custom Dev & Hydrogen -->
+          <div id="panel-custom" role="tabpanel" aria-labelledby="tab-custom" class="tab-panel">
+            <div class="grid items-center gap-8 lg:grid-cols-12">
+              <div class="lg:col-span-7">
+                <div class="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-medium text-indigo-300">
+                  Bespoke Engineering
+                </div>
+                <h3 class="mt-4 font-display text-2xl font-bold text-white sm:text-3xl">
+                  Custom Dev &amp; Hydrogen
+                </h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                  Go beyond rigid theme templates with custom Liquid sections or full headless storefronts engineered with Shopify Hydrogen, React, and TypeScript.
+                </p>
+
+                <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+                  <li class="flex items-start gap-2.5 text-sm text-slate-200">
+                    <svg class="mt-0.5 h-5 w-5 shrink-0 text-indigo-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Shopify Liquid custom sections &amp; schema settings</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sm text-slate-200">
+                    <svg class="mt-0.5 h-5 w-5 shrink-0 text-indigo-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Headless Hydrogen + React + TypeScript storefronts</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sm text-slate-200">
+                    <svg class="mt-0.5 h-5 w-5 shrink-0 text-indigo-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Core Web Vitals &amp; storefront speed optimization</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sm text-slate-200">
+                    <svg class="mt-0.5 h-5 w-5 shrink-0 text-indigo-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Storefront API integrations &amp; dynamic bundle builders</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="lg:col-span-5">
+                <div class="rounded-2xl border border-white/10 bg-[#090B10]/80 p-5">
+                  <div class="flex items-center justify-between border-b border-white/8 pb-3">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Scope Snapshot</span>
+                    <span class="rounded-md bg-indigo-500/15 px-2 py-0.5 text-[11px] font-semibold text-indigo-300">High Performance</span>
+                  </div>
+                  <div class="mt-4 space-y-3.5 text-sm">
+                    <div>
+                      <p class="text-xs text-slate-400">Ideal For</p>
+                      <p class="mt-0.5 font-medium text-white">Scaling brands needing bespoke UX &amp; sub-second page transitions</p>
+                    </div>
+                    <div>
+                      <p class="text-xs text-slate-400">Core Stack</p>
+                      <p class="mt-0.5 font-medium text-slate-200">Liquid, Hydrogen, Remix/React, TypeScript, Storefront GraphQL</p>
+                    </div>
+                    <div>
+                      <p class="text-xs text-slate-400">Primary Outcome</p>
+                      <p class="mt-0.5 font-medium text-indigo-300">Clean modular codebase without bloated third-party apps</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Bug Fixes & Tracking -->
+          <div id="panel-tracking" role="tabpanel" aria-labelledby="tab-tracking" class="tab-panel">
+            <div class="grid items-center gap-8 lg:grid-cols-12">
+              <div class="lg:col-span-7">
+                <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+                  Reliability &amp; Attribution
+                </div>
+                <h3 class="mt-4 font-display text-2xl font-bold text-white sm:text-3xl">
+                  Bug Fixes &amp; Tracking
+                </h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                  Eliminate broken mobile layouts, console errors, and blind ad spend by verifying every conversion event and automating retention email flows.
+                </p>
+
+                <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+                  <li class="flex items-start gap-2.5 text-sm text-slate-200">
+                    <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Liquid, CSS &amp; JavaScript troubleshooting</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sm text-slate-200">
+                    <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Meta Pixel &amp; Conversion API (CAPI) verification</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sm text-slate-200">
+                    <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Klaviyo automated welcome, cart &amp; post-purchase flows</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sm text-slate-200">
+                    <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                    </svg>
+                    <span>App conflict cleanup &amp; checkout event QA</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="lg:col-span-5">
+                <div class="rounded-2xl border border-white/10 bg-[#090B10]/80 p-5">
+                  <div class="flex items-center justify-between border-b border-white/8 pb-3">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Scope Snapshot</span>
+                    <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">Clean Signal</span>
+                  </div>
+                  <div class="mt-4 space-y-3.5 text-sm">
+                    <div>
+                      <p class="text-xs text-slate-400">Ideal For</p>
+                      <p class="mt-0.5 font-medium text-white">Stores running Meta ads with mismatched events or UI glitches</p>
+                    </div>
+                    <div>
+                      <p class="text-xs text-slate-400">Tools &amp; Diagnostics</p>
+                      <p class="mt-0.5 font-medium text-slate-200">Meta Events Manager, Klaviyo, GA4, Chrome DevTools</p>
+                    </div>
+                    <div>
+                      <p class="text-xs text-slate-400">Primary Outcome</p>
+                      <p class="mt-0.5 font-medium text-emerald-300">Accurate ROAS attribution &amp; automated revenue recovery</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: FEATURED WORK SHOWCASE (Case Study Cards)
+         ========================================================= -->
+    <section id="work" class="py-16 sm:py-20 lg:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="reveal mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-400">Selected Case Studies</p>
+            <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Real D2C Fashion Stores Built to Convert
+            </h2>
+          </div>
+          <p class="max-w-md text-sm leading-relaxed text-slate-400">
+            Hands-on experience building and optimizing real D2C apparel brands—from storefront UX to conversion tracking.
+          </p>
+        </div>
+
+        <!-- Side-by-Side Interactive Cards -->
+        <div class="grid gap-7 lg:grid-cols-2">
+          <!-- Project 1: WE4U CLOTHING -->
+          <article class="reveal glass-card glass-card-hover group flex flex-col overflow-hidden rounded-3xl p-6 sm:p-7">
+            <!-- Realistic Browser Storefront Preview with Real WE4U Photos -->
+            <div class="relative mb-5 overflow-hidden rounded-2xl border border-white/10 bg-[#090B10]">
+              <div class="flex items-center justify-between border-b border-white/8 bg-[#12151E]/95 px-4 py-2.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="h-2.5 w-2.5 rounded-full bg-rose-500/70"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-amber-400/70"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/70"></span>
+                </div>
+                <span class="text-[11px] font-medium tracking-wide text-slate-400">we4u-clothing · shopify liquid</span>
+                <span class="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300">OS 2.0</span>
+              </div>
+
+              <!-- Real Photo Showcase + Mobile PDP Inset -->
+              <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#0E1118]">
+                <img
+                  id="we4u-preview-img"
+                  src="./assets/we4u/resort-coord.jpg"
+                  alt="WE4U Clothing D2C fashion storefront lookbook preview"
+                  class="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090B10] via-[#090B10]/35 to-black/25"></div>
+
+                <!-- Top Storefront Navbar Overlay -->
+                <div class="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between rounded-xl border border-white/15 bg-[#090B10]/70 px-3 py-2 backdrop-blur-md">
+                  <span class="font-display text-xs font-extrabold tracking-[0.22em] text-white">WE4U</span>
+                  <div class="hidden items-center gap-3 text-[10px] font-medium uppercase tracking-wider text-slate-200 sm:flex">
+                    <span>New Arrivals</span>
+                    <span>Co-Ords</span>
+                    <span>Dresses</span>
+                  </div>
+                  <span class="rounded-full bg-white px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-slate-950">Cart Drawer</span>
+                </div>
+
+                <!-- Bottom Left Editorial Caption -->
+                <div class="pointer-events-none absolute bottom-3 left-3 max-w-[58%] rounded-xl border border-white/12 bg-[#090B10]/78 p-3 backdrop-blur-md">
+                  <span id="we4u-preview-tag" class="block text-[9px] font-semibold uppercase tracking-[0.18em] text-emerald-300">CURATED ESSENTIALS</span>
+                  <p id="we4u-preview-caption" class="mt-0.5 font-display text-xs font-bold text-white sm:text-sm">Striped Resort Co-Ord Set</p>
+                  <p class="mt-0.5 text-[10px] text-slate-300">Razorpay COD · Judge.me · Klaviyo</p>
+                </div>
+
+                <!-- Bottom Right Floating Mobile PDP Inset -->
+                <div class="pointer-events-none absolute right-3 bottom-3 hidden w-28 overflow-hidden rounded-xl border border-emerald-400/40 bg-[#12151E]/95 p-1.5 shadow-glowEmerald sm:block">
+                  <div class="overflow-hidden rounded-lg">
+                    <img
+                      id="we4u-mobile-img"
+                      src="./assets/we4u/resort-coord.jpg"
+                      alt="WE4U mobile product detail view"
+                      class="aspect-[4/5] w-full object-cover object-top"
+                    />
+                  </div>
+                  <div class="mt-1.5 rounded-md bg-emerald-500 py-1 text-center text-[9px] font-bold text-slate-950">
+                    Quick Add
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Real Photo Switcher Strip -->
+              <div class="flex items-center justify-between gap-2 border-t border-white/8 bg-[#12151E]/90 px-3 py-2">
+                <span class="text-[10px] font-medium text-slate-400">Preview Looks:</span>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    data-gallery-project="we4u"
+                    data-gallery-index="0"
+                    aria-label="Preview WE4U Resort Co-Ord"
+                    class="gallery-thumb h-8 w-8 overflow-hidden rounded-md ring-2 ring-emerald-400 transition-all focus:outline-none"
+                  >
+                    <img src="./assets/we4u/resort-coord.jpg" alt="WE4U Resort Co-Ord thumbnail" class="h-full w-full object-cover object-top" />
+                  </button>
+                  <button
+                    type="button"
+                    data-gallery-project="we4u"
+                    data-gallery-index="1"
+                    aria-label="Preview WE4U Emerald Wrap Maxi"
+                    class="gallery-thumb h-8 w-8 overflow-hidden rounded-md opacity-60 ring-1 ring-white/15 transition-all hover:opacity-100 focus:outline-none"
+                  >
+                    <img src="./assets/we4u/emerald-maxi.png" alt="WE4U Emerald Maxi thumbnail" class="h-full w-full object-cover object-top" />
+                  </button>
+                  <button
+                    type="button"
+                    data-gallery-project="we4u"
+                    data-gallery-index="2"
+                    aria-label="Preview WE4U Tailored Co-Ord"
+                    class="gallery-thumb h-8 w-8 overflow-hidden rounded-md opacity-60 ring-1 ring-white/15 transition-all hover:opacity-100 focus:outline-none"
+                  >
+                    <img src="./assets/we4u/tailored-set.jpg" alt="WE4U Tailored Set thumbnail" class="h-full w-full object-cover object-top" />
+                  </button>
+                  <button
+                    type="button"
+                    data-gallery-project="we4u"
+                    data-gallery-index="3"
+                    aria-label="Preview WE4U Palm Resort Set"
+                    class="gallery-thumb h-8 w-8 overflow-hidden rounded-md opacity-60 ring-1 ring-white/15 transition-all hover:opacity-100 focus:outline-none"
+                  >
+                    <img src="./assets/we4u/palm-resort.jpg" alt="WE4U Palm Resort thumbnail" class="h-full w-full object-cover object-top" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tags -->
+            <div class="mb-3 flex flex-wrap gap-2">
+              <span class="rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">Shopify</span>
+              <span class="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-slate-300">D2C Fashion</span>
+              <span class="rounded-lg border border-indigo-500/25 bg-indigo-500/10 px-2.5 py-1 text-xs font-medium text-indigo-300">Mobile UX</span>
+            </div>
+
+            <!-- Title & 2-Line Impact Description -->
+            <h3 class="font-display text-2xl font-bold tracking-tight text-white">WE4U CLOTHING</h3>
+            <p class="mt-2.5 line-clamp-2 text-sm leading-relaxed text-slate-300">
+              Built a luxury D2C women’s fashion storefront on Shopify OS 2.0 with custom Liquid PDP galleries, slide-out cart drawer, Razorpay COD checkout, and Klaviyo integration.
+            </p>
+
+            <!-- Action Button -->
+            <div class="mt-6 flex items-center justify-between border-t border-white/8 pt-5">
+              <span class="text-xs font-medium text-slate-400">Custom Liquid Theme · India D2C</span>
+              <button
+                type="button"
+                data-case-study="we4u"
+                class="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-white transition-all group-hover:border-emerald-400/50 group-hover:bg-emerald-500/15 group-hover:text-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+              >
+                <span>View Live / Details</span>
+                <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2: CRUSH CLOTHING -->
+          <article class="reveal glass-card glass-card-hover group flex flex-col overflow-hidden rounded-3xl p-6 sm:p-7">
+            <!-- Realistic Browser Storefront Preview with Real CRUSH Photos & Logo -->
+            <div class="relative mb-5 overflow-hidden rounded-2xl border border-white/10 bg-[#090B10]">
+              <div class="flex items-center justify-between border-b border-white/8 bg-[#12151E]/95 px-4 py-2.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="h-2.5 w-2.5 rounded-full bg-rose-500/70"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-amber-400/70"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/70"></span>
+                </div>
+                <span class="text-[11px] font-medium tracking-wide text-slate-400">crush-clothing · hydrogen + shopify</span>
+                <span class="rounded bg-indigo-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-300">HYDROGEN</span>
+              </div>
+
+              <!-- Real Photo Showcase + Live Signals Overlay -->
+              <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#0E1118]">
+                <img
+                  id="crush-preview-img"
+                  src="./assets/crush/hero-banner.jpg"
+                  alt="Crush Clothing Shopify Hydrogen storefront preview"
+                  class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090B10] via-[#090B10]/30 to-black/30"></div>
+
+                <!-- Real CRUSH White Logo Header Overlay -->
+                <div class="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between rounded-xl border border-white/15 bg-[#090B10]/70 px-3 py-2 backdrop-blur-md">
+                  <img
+                    src="./assets/crush/crush-logo-white.png"
+                    alt="Crush Clothing Logo"
+                    class="h-5 w-auto object-contain"
+                  />
+                  <div class="flex items-center gap-2 text-[10px] font-semibold text-indigo-300">
+                    <span class="rounded-md border border-indigo-400/30 bg-indigo-500/15 px-2 py-0.5">React + TS</span>
+                  </div>
+                </div>
+
+                <!-- Bottom Left Editorial Caption -->
+                <div class="pointer-events-none absolute bottom-3 left-3 max-w-[56%] rounded-xl border border-white/12 bg-[#090B10]/80 p-3 backdrop-blur-md">
+                  <span id="crush-preview-tag" class="block text-[9px] font-semibold uppercase tracking-[0.18em] text-indigo-300">SS26 DROP 01</span>
+                  <p id="crush-preview-caption" class="mt-0.5 font-display text-xs font-bold text-white sm:text-sm">Urban Editorial Lookbook</p>
+                  <p class="mt-0.5 text-[10px] text-slate-300">LivingRack · Size Advisor · GSAP</p>
+                </div>
+
+                <!-- Bottom Right Attribution / Event Telemetry Chip -->
+                <div class="pointer-events-none absolute right-3 bottom-3 hidden w-36 rounded-xl border border-indigo-400/35 bg-[#12151E]/95 p-2.5 shadow-glowIndigo backdrop-blur-md sm:block">
+                  <span class="block text-[9px] font-semibold uppercase tracking-wider text-indigo-300">Growth Signals</span>
+                  <div class="mt-1.5 space-y-1 text-[10px]">
+                    <div class="flex items-center justify-between">
+                      <span class="text-slate-300">Meta CAPI</span>
+                      <span class="font-semibold text-emerald-400">Verified</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-slate-300">Klaviyo</span>
+                      <span class="font-semibold text-indigo-300">Active</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Real Photo Switcher Strip -->
+              <div class="flex items-center justify-between gap-2 border-t border-white/8 bg-[#12151E]/90 px-3 py-2">
+                <span class="text-[10px] font-medium text-slate-400">Preview Drop:</span>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    data-gallery-project="crush"
+                    data-gallery-index="0"
+                    aria-label="Preview Crush Tokyo Hero Look"
+                    class="gallery-thumb h-8 w-8 overflow-hidden rounded-md ring-2 ring-indigo-400 transition-all focus:outline-none"
+                  >
+                    <img src="./assets/crush/hero-banner.jpg" alt="Crush Hero Look thumbnail" class="h-full w-full object-cover" />
+                  </button>
+                  <button
+                    type="button"
+                    data-gallery-project="crush"
+                    data-gallery-index="1"
+                    aria-label="Preview Crush Signature Hoodie"
+                    class="gallery-thumb h-8 w-8 overflow-hidden rounded-md opacity-60 ring-1 ring-white/15 transition-all hover:opacity-100 focus:outline-none"
+                  >
+                    <img src="./assets/crush/hoodie.jpg" alt="Crush Black Hoodie thumbnail" class="h-full w-full object-cover" />
+                  </button>
+                  <button
+                    type="button"
+                    data-gallery-project="crush"
+                    data-gallery-index="2"
+                    aria-label="Preview Crush Technical Puffer"
+                    class="gallery-thumb h-8 w-8 overflow-hidden rounded-md opacity-60 ring-1 ring-white/15 transition-all hover:opacity-100 focus:outline-none"
+                  >
+                    <img src="./assets/crush/puffer.jpg" alt="Crush Tech Puffer thumbnail" class="h-full w-full object-cover" />
+                  </button>
+                  <button
+                    type="button"
+                    data-gallery-project="crush"
+                    data-gallery-index="3"
+                    aria-label="Preview Crush Studio Portrait"
+                    class="gallery-thumb h-8 w-8 overflow-hidden rounded-md opacity-60 ring-1 ring-white/15 transition-all hover:opacity-100 focus:outline-none"
+                  >
+                    <img src="./assets/crush/look-studio-1.jpg" alt="Crush Studio Portrait thumbnail" class="h-full w-full object-cover object-top" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tags -->
+            <div class="mb-3 flex flex-wrap gap-2">
+              <span class="rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">Shopify</span>
+              <span class="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-slate-300">Theme Customization</span>
+              <span class="rounded-lg border border-indigo-500/25 bg-indigo-500/10 px-2.5 py-1 text-xs font-medium text-indigo-300">Klaviyo &amp; Pixel</span>
+            </div>
+
+            <!-- Title & 2-Line Impact Description -->
+            <h3 class="font-display text-2xl font-bold tracking-tight text-white">CRUSH CLOTHING</h3>
+            <p class="mt-2.5 line-clamp-2 text-sm leading-relaxed text-slate-300">
+              Engineered a headless Shopify Hydrogen + React storefront with interactive LivingRack &amp; Size Advisor components alongside verified Meta Pixel/CAPI and Klaviyo flows.
+            </p>
+
+            <!-- Action Button -->
+            <div class="mt-6 flex items-center justify-between border-t border-white/8 pt-5">
+              <span class="text-xs font-medium text-slate-400">Hydrogen · React · Growth Stack</span>
+              <button
+                type="button"
+                data-case-study="crush"
+                class="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-white transition-all group-hover:border-indigo-400/50 group-hover:bg-indigo-500/15 group-hover:text-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+              >
+                <span>View Live / Details</span>
+                <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: MY 3-STEP PROCESS (Visual Timeline)
+         ========================================================= -->
+    <section id="process" class="py-16 sm:py-20 lg:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="reveal mb-12 text-center">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400">Workflow</p>
+          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            My 3-Step Process
+          </h2>
+          <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-400">
+            Predictable execution from discovery call to launch—with zero risk to your live store.
+          </p>
+        </div>
+
+        <!-- Horizontal Timeline Container -->
+        <div class="relative">
+          <!-- Desktop Connecting Line -->
+          <div
+            class="pointer-events-none absolute top-11 left-[16%] right-[16%] hidden h-px bg-gradient-to-r from-emerald-500/40 via-indigo-500/40 to-emerald-500/40 lg:block"
+            aria-hidden="true"
+          ></div>
+
+          <div class="grid gap-6 lg:grid-cols-3">
+            <!-- Step 01 -->
+            <div class="reveal glass-card glass-card-hover relative rounded-3xl p-6 sm:p-7">
+              <div class="mb-5 flex items-center justify-between">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-500/35 bg-emerald-500/15 font-display text-sm font-extrabold text-emerald-300">
+                  01
+                </span>
+                <span class="rounded-full border border-white/8 bg-white/[0.03] px-3 py-1 text-[11px] font-medium text-slate-400">
+                  Discovery &amp; Blueprint
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white">Audit &amp; Strategy</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+                Review store/requirements, map out clean UX &amp; technical plan.
+              </p>
+            </div>
+
+            <!-- Step 02 -->
+            <div class="reveal glass-card glass-card-hover relative rounded-3xl p-6 sm:p-7">
+              <div class="mb-5 flex items-center justify-between">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-indigo-500/35 bg-indigo-500/15 font-display text-sm font-extrabold text-indigo-300">
+                  02
+                </span>
+                <span class="rounded-full border border-white/8 bg-white/[0.03] px-3 py-1 text-[11px] font-medium text-slate-400">
+                  Preview Theme Safe
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white">Build &amp; Optimize</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+                Clean Liquid/React development on a preview theme—zero live downtime.
+              </p>
+            </div>
+
+            <!-- Step 03 -->
+            <div class="reveal glass-card glass-card-hover relative rounded-3xl p-6 sm:p-7">
+              <div class="mb-5 flex items-center justify-between">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-500/35 bg-emerald-500/15 font-display text-sm font-extrabold text-emerald-300">
+                  03
+                </span>
+                <span class="rounded-full border border-white/8 bg-white/[0.03] px-3 py-1 text-[11px] font-medium text-slate-400">
+                  QA &amp; Handover
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white">Test &amp; Launch</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+                Mobile/desktop QA, Pixel/Klaviyo verification, smooth handover.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: WHY CLIENTS WORK WITH ME (Quick Trust Strip)
+         ========================================================= -->
+    <section id="why-me" class="py-14 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-8 flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-400">Why Clients Work With Me</p>
+            <h2 class="mt-1.5 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Built Like an Owner, Coded Like an Engineer
+            </h2>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Card 1 -->
+          <div class="reveal glass-card glass-card-hover rounded-2xl p-5">
+            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-400">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-base font-bold text-white">Real D2C Brand Builder</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+              Hands-on experience running and scaling real D2C fashion storefronts, not just demo templates.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="reveal glass-card glass-card-hover rounded-2xl p-5">
+            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-indigo-500/25 bg-indigo-500/10 text-indigo-400">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </div>
+            <h3 class="font-display text-base font-bold text-white">Clean Hand-Crafted Code</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+              Maintainable Liquid, React &amp; TypeScript without bloated page-builder scripts slowing you down.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="reveal glass-card glass-card-hover rounded-2xl p-5">
+            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-400">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-base font-bold text-white">Mobile-First Speed</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+              Designed for 80%+ mobile social traffic with fast load times, crisp hierarchy, and effortless tap targets.
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="reveal glass-card glass-card-hover rounded-2xl p-5">
+            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-indigo-500/25 bg-indigo-500/10 text-indigo-400">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-base font-bold text-white">Fast &amp; Clear Communication</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+              Async Loom updates, clear milestones, and zero guesswork from kickoff through post-launch support.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: MEETING CLOSER / CTA FOOTER
+         ========================================================= -->
+    <section id="contact" class="pt-10 pb-20 sm:pt-14 sm:pb-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal glass-card relative overflow-hidden rounded-3xl p-8 text-center sm:p-12 lg:p-16">
+          <!-- Subtle card glow -->
+          <div
+            class="pointer-events-none absolute -top-24 left-1/2 h-64 w-96 -translate-x-1/2 rounded-full opacity-25 blur-3xl"
+            style="background: linear-gradient(90deg, rgba(16,185,129,0.6), rgba(99,102,241,0.6));"
+            aria-hidden="true"
+          ></div>
+
+          <div class="relative mx-auto max-w-2xl">
+            <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-300">
+              Let’s Ship Your Store Upgrade
+            </span>
+
+            <h2 class="mt-5 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              Ready to upgrade your Shopify store?
+            </h2>
+
+            <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+              Whether you need a high-converting redesign, custom Liquid/Hydrogen engineering, or verified Pixel &amp; Klaviyo tracking—let’s map out your next steps.
+            </p>
+
+            <!-- Easy-to-edit CTA Link (managed in SITE_CONFIG at the bottom or directly via href) -->
+            <div class="mt-8 flex items-center justify-center">
+              <a
+                id="cta-upwork"
+                href="https://www.upwork.com/freelancers/~01d93b1e75acaf0d88"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-emerald-500 px-8 py-4 text-sm font-semibold text-slate-950 shadow-glowEmerald transition-all hover:-translate-y-0.5 hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-[#090B10] sm:w-auto"
+              >
+                <span>Message on Upwork</span>
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/6 py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+      <p>&copy; <span id="current-year"></span> Yogesh · Shopify &amp; Hydrogen Developer</p>
+      <div class="flex items-center gap-5">
+        <a href="#services" class="transition-colors hover:text-slate-300">Services</a>
+        <a href="#work" class="transition-colors hover:text-slate-300">Work</a>
+        <a href="#process" class="transition-colors hover:text-slate-300">Process</a>
+        <a href="#hero" class="transition-colors hover:text-emerald-400">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE CASE STUDY MODAL (for discovery call walk-throughs)
+       ========================================================= -->
+  <div
+    id="case-study-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6"
+  >
+    <!-- Backdrop -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"></div>
+
+    <!-- Modal Panel -->
+    <div class="glass-card relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/15 bg-[#12151E] p-6 shadow-2xl sm:p-8">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-badge" class="inline-flex rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+            Case Study
+          </span>
+          <h3 id="modal-title" class="mt-3 font-display text-2xl font-bold text-white sm:text-3xl">
+            Project Title
+          </h3>
+        </div>
+        <button
+          id="modal-close-btn"
+          type="button"
+          aria-label="Close case study details"
+          class="rounded-xl border border-white/10 bg-white/5 p-2 text-slate-400 transition-colors hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-400"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Real Project Gallery Showcase inside Modal -->
+      <div class="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-[#090B10]">
+        <div class="relative aspect-[16/9] w-full overflow-hidden">
+          <img
+            id="modal-hero-img"
+            src=""
+            alt="Project showcase preview"
+            class="h-full w-full object-cover object-top"
+          />
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090B10]/85 via-transparent to-transparent"></div>
+          <p id="modal-hero-caption" class="absolute bottom-3 left-4 text-xs font-semibold text-white"></p>
+        </div>
+        <div id="modal-thumbs" class="flex items-center gap-2 border-t border-white/8 bg-[#12151E]/95 p-2.5"></div>
+      </div>
+
+      <p id="modal-summary" class="mt-4 text-sm leading-relaxed text-slate-300"></p>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-2xl border border-white/8 bg-[#090B10]/80 p-4">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">What Was Built</p>
+          <ul id="modal-deliverables" class="mt-3 space-y-2 text-xs leading-relaxed text-slate-200"></ul>
+        </div>
+        <div class="rounded-2xl border border-white/8 bg-[#090B10]/80 p-4">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Focus &amp; Stack</p>
+          <div id="modal-tags" class="mt-3 flex flex-wrap gap-2"></div>
+          <p id="modal-outcome" class="mt-4 text-xs leading-relaxed text-emerald-300"></p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col-reverse items-center justify-between gap-3 border-t border-white/8 pt-5 sm:flex-row">
+        <button
+          id="modal-done-btn"
+          type="button"
+          class="w-full rounded-xl border border-white/10 px-4 py-2.5 text-xs font-semibold text-slate-300 transition-colors hover:bg-white/5 hover:text-white sm:w-auto"
+        >
+          Close Preview
+        </button>
+        <a
+          id="modal-live-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-xs font-semibold text-slate-950 transition-all hover:bg-emerald-400 sm:w-auto"
+        >
+          <span>Open Live Store</span>
+          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VANILLA JS: CONFIG, TABS, MODALS, SCROLLSPY & REVEAL
+       ========================================================= -->
+  <script>
+    /**
+     * EASY-TO-EDIT LINKS & CASE STUDY DATA
+     * Replace the URLs below with your live links anytime.
+     */
+    const SITE_CONFIG = {
+      upworkUrl: 'https://www.upwork.com/freelancers/~01d93b1e75acaf0d88', // Upwork profile link
+      projects: {
+        we4u: {
+          badge: 'Shopify OS 2.0 · D2C Fashion',
+          title: 'WE4U CLOTHING',
+          summary:
+            'Built a luxury D2C women’s fashion storefront on Shopify OS 2.0 with custom Liquid sections (fashion hero, editorial split banner, sticky quick-add PDPs), slide-out cart drawer, Razorpay COD checkout, Judge.me reviews, and Klaviyo integration.',
+          deliverables: [
+            'Custom Liquid header, editorial split banners & 52/48 PDP gallery layout',
+            'Slide-out cart drawer with discount field & mobile quick-add',
+            'India payment & checkout stack (Razorpay COD / UPI + shipping pages)',
+            'Judge.me reviews, Microsoft Clarity heatmaps & Klaviyo onsite embed',
+          ],
+          tags: ['Shopify OS 2.0', 'Liquid', 'D2C Fashion', 'Mobile UX', 'Klaviyo', 'Razorpay COD'],
+          outcome: 'Result: Luxury editorial D2C storefront engineered for mobile-first conversion.',
+          liveUrl: '#contact', // <-- Replace with live WE4U store URL (e.g., https://we4uclothing.com)
+          liveLabel: 'Discuss a Similar Store',
+          gallery: [
+            {
+              src: './assets/we4u/resort-coord.jpg',
+              tag: 'CURATED ESSENTIALS',
+              caption: 'Striped Linen Resort Co-Ord Set',
+              position: 'object-top',
+            },
+            {
+              src: './assets/we4u/emerald-maxi.png',
+              tag: 'EVENING WEAR',
+              caption: 'Emerald Wrap Silhouette Maxi',
+              position: 'object-top',
+            },
+            {
+              src: './assets/we4u/tailored-set.jpg',
+              tag: 'STATEMENT SETS',
+              caption: 'Contrast-Piping Tailored Co-Ord',
+              position: 'object-top',
+            },
+            {
+              src: './assets/we4u/palm-resort.jpg',
+              tag: 'RESORT DROP',
+              caption: 'Smocked Palm Print Resort Co-Ord',
+              position: 'object-top',
+            },
+          ],
+        },
+        crush: {
+          badge: 'Hydrogen + Shopify · Growth Stack',
+          title: 'CRUSH CLOTHING',
+          summary:
+            'Engineered a contemporary D2C fashion storefront built on Shopify Hydrogen, React Router, TypeScript, and GSAP—featuring interactive LivingRack lookbooks, Size Advisor modal, Free Shipping meter, and verified Meta Pixel/CAPI + Klaviyo flows.',
+          deliverables: [
+            'Shopify Hydrogen + React Router + TypeScript + Tailwind CSS 4 storefront',
+            'Interactive LivingRack lookbook, SizeAdvisorModal & FreeShippingMeter UX',
+            'Meta Pixel & server-side Conversion API (CAPI) event verification',
+            'Klaviyo automated Welcome, Browse & Abandoned Cart retention flows',
+          ],
+          tags: ['Shopify Hydrogen', 'React & TypeScript', 'GSAP', 'Klaviyo & Pixel', 'Meta CAPI'],
+          outcome: 'Result: Sub-second headless UX paired with verified ad attribution & email automation.',
+          liveUrl: '#contact', // <-- Replace with live CRUSH store URL (e.g., https://crushclothing.in)
+          liveLabel: 'Discuss a Similar Build',
+          gallery: [
+            {
+              src: './assets/crush/hero-banner.jpg',
+              tag: 'SS26 DROP 01',
+              caption: 'Urban Editorial Lookbook',
+              position: 'object-center',
+            },
+            {
+              src: './assets/crush/hoodie.jpg',
+              tag: 'SIGNATURE DROP',
+              caption: 'CRUSH Embossed Heavyweight Hoodie',
+              position: 'object-center',
+            },
+            {
+              src: './assets/crush/puffer.jpg',
+              tag: 'OUTERWEAR',
+              caption: 'Contrast-Piped Technical Puffer',
+              position: 'object-center',
+            },
+            {
+              src: './assets/crush/look-studio-1.jpg',
+              tag: 'STUDIO LOOKBOOK',
+              caption: 'Editorial Studio Portrait',
+              position: 'object-top',
+            },
+          ],
+        },
+      },
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Apply easy-to-edit CTA link & footer year
+      const upworkBtn = document.getElementById('cta-upwork');
+      const yearEl = document.getElementById('current-year');
+
+      if (upworkBtn && SITE_CONFIG.upworkUrl) upworkBtn.href = SITE_CONFIG.upworkUrl;
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 2. Mobile Navigation Toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      const toggleMobileMenu = (forceClose = false) => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        const nextOpen = forceClose ? false : !isOpen;
+        mobileMenu.classList.toggle('hidden', !nextOpen);
+        iconOpen.classList.toggle('hidden', nextOpen);
+        iconClose.classList.toggle('hidden', !nextOpen);
+        mobileBtn.setAttribute('aria-expanded', String(nextOpen));
+      };
+
+      mobileBtn?.addEventListener('click', () => toggleMobileMenu());
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      // 3. Interactive Services Tab Switcher (with keyboard arrow support)
+      const tabButtons = Array.from(document.querySelectorAll('.service-tab'));
+      const tabPanels = Array.from(document.querySelectorAll('.tab-panel'));
+
+      const activateTab = (targetKey) => {
+        tabButtons.forEach((btn) => {
+          const isSelected = btn.dataset.tabTarget === targetKey;
+          const badge = btn.querySelector('span:first-child');
+
+          btn.setAttribute('aria-selected', String(isSelected));
+          btn.classList.toggle('bg-gradient-to-r', isSelected);
+          btn.classList.toggle('from-emerald-500/20', isSelected);
+          btn.classList.toggle('to-indigo-500/20', isSelected);
+          btn.classList.toggle('text-white', isSelected);
+          btn.classList.toggle('ring-1', isSelected);
+          btn.classList.toggle('ring-emerald-400/40', isSelected);
+          btn.classList.toggle('text-slate-400', !isSelected);
+          btn.classList.toggle('hover:bg-white/[0.04]', !isSelected);
+
+          if (badge) {
+            badge.classList.toggle('bg-emerald-500/20', isSelected);
+            badge.classList.toggle('text-emerald-300', isSelected);
+            badge.classList.toggle('bg-white/5', !isSelected);
+            badge.classList.toggle('text-slate-400', !isSelected);
+          }
+        });
+
+        tabPanels.forEach((panel) => {
+          const matches = panel.id === `panel-${targetKey}`;
+          panel.classList.toggle('is-active', matches);
+        });
+      };
+
+      tabButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.tabTarget));
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const dir = e.key === 'ArrowRight' ? 1 : -1;
+            const nextBtn = tabButtons[(idx + dir + tabButtons.length) % tabButtons.length];
+            nextBtn.focus();
+            activateTab(nextBtn.dataset.tabTarget);
+          }
+        });
+      });
+
+      // 4. Card Real-Photo Lookbook Switcher
+      const switchCardPhoto = (projectKey, index) => {
+        const project = SITE_CONFIG.projects[projectKey];
+        const slide = project?.gallery?.[index];
+        if (!slide) return;
+
+        const mainImg = document.getElementById(`${projectKey}-preview-img`);
+        const mobileImg = document.getElementById(`${projectKey}-mobile-img`);
+        const tagEl = document.getElementById(`${projectKey}-preview-tag`);
+        const captionEl = document.getElementById(`${projectKey}-preview-caption`);
+
+        if (mainImg) {
+          mainImg.src = slide.src;
+          mainImg.classList.remove('object-top', 'object-center');
+          mainImg.classList.add(slide.position || 'object-top');
+        }
+        if (mobileImg) {
+          mobileImg.src = slide.src;
+        }
+        if (tagEl) tagEl.textContent = slide.tag;
+        if (captionEl) captionEl.textContent = slide.caption;
+
+        const activeRing = projectKey === 'we4u' ? 'ring-emerald-400' : 'ring-indigo-400';
+        document.querySelectorAll(`[data-gallery-project="${projectKey}"]`).forEach((btn) => {
+          const isCurrent = Number(btn.dataset.galleryIndex) === index;
+          btn.classList.toggle('ring-2', isCurrent);
+          btn.classList.toggle(activeRing, isCurrent);
+          btn.classList.toggle('ring-1', !isCurrent);
+          btn.classList.toggle('ring-white/15', !isCurrent);
+          btn.classList.toggle('opacity-60', !isCurrent);
+        });
+      };
+
+      document.querySelectorAll('[data-gallery-project]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          switchCardPhoto(btn.dataset.galleryProject, Number(btn.dataset.galleryIndex));
+        });
+      });
+
+      // 5. Case Study Modal Interactions
+      const modal = document.getElementById('case-study-modal');
+      const modalBackdrop = document.getElementById('modal-backdrop');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalDoneBtn = document.getElementById('modal-done-btn');
+      const modalBadge = document.getElementById('modal-badge');
+      const modalTitle = document.getElementById('modal-title');
+      const modalHeroImg = document.getElementById('modal-hero-img');
+      const modalHeroCaption = document.getElementById('modal-hero-caption');
+      const modalThumbs = document.getElementById('modal-thumbs');
+      const modalSummary = document.getElementById('modal-summary');
+      const modalDeliverables = document.getElementById('modal-deliverables');
+      const modalTags = document.getElementById('modal-tags');
+      const modalOutcome = document.getElementById('modal-outcome');
+      const modalLiveLink = document.getElementById('modal-live-link');
+      let lastFocusedTrigger = null;
+
+      const setModalSlide = (slide) => {
+        if (!slide || !modalHeroImg) return;
+        modalHeroImg.src = slide.src;
+        modalHeroImg.classList.remove('object-top', 'object-center');
+        modalHeroImg.classList.add(slide.position || 'object-top');
+        if (modalHeroCaption) {
+          modalHeroCaption.textContent = `${slide.tag} — ${slide.caption}`;
+        }
+      };
+
+      const openCaseStudy = (key, triggerEl) => {
+        const data = SITE_CONFIG.projects[key];
+        if (!data) return;
+
+        lastFocusedTrigger = triggerEl || null;
+        modalBadge.textContent = data.badge;
+        modalTitle.textContent = data.title;
+        modalSummary.textContent = data.summary;
+        modalOutcome.textContent = data.outcome;
+
+        if (data.gallery && data.gallery.length) {
+          setModalSlide(data.gallery[0]);
+          modalThumbs.innerHTML = data.gallery
+            .map(
+              (slide, idx) => `
+                <button
+                  type="button"
+                  data-modal-slide="${idx}"
+                  aria-label="View ${slide.caption}"
+                  class="modal-thumb-btn h-11 w-14 overflow-hidden rounded-lg transition-all focus:outline-none ${
+                    idx === 0 ? 'ring-2 ring-emerald-400 opacity-100' : 'ring-1 ring-white/15 opacity-60 hover:opacity-100'
+                  }"
+                >
+                  <img src="${slide.src}" alt="${slide.caption}" class="h-full w-full object-cover ${slide.position || 'object-top'}" />
+                </button>`
+            )
+            .join('');
+
+          modalThumbs.querySelectorAll('[data-modal-slide]').forEach((thumbBtn) => {
+            thumbBtn.addEventListener('click', () => {
+              const idx = Number(thumbBtn.dataset.modalSlide);
+              setModalSlide(data.gallery[idx]);
+              modalThumbs.querySelectorAll('[data-modal-slide]').forEach((b, bIdx) => {
+                const selected = bIdx === idx;
+                b.classList.toggle('ring-2', selected);
+                b.classList.toggle('ring-emerald-400', selected);
+                b.classList.toggle('opacity-100', selected);
+                b.classList.toggle('ring-1', !selected);
+                b.classList.toggle('ring-white/15', !selected);
+                b.classList.toggle('opacity-60', !selected);
+              });
+            });
+          });
+        }
+
+        modalDeliverables.innerHTML = data.deliverables
+          .map(
+            (item) => `
+              <li class="flex items-start gap-2">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+                <span>${item}</span>
+              </li>`
+          )
+          .join('');
+
+        modalTags.innerHTML = data.tags
+          .map(
+            (tag) =>
+              `<span class="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-slate-300">${tag}</span>`
+          )
+          .join('');
+
+        const isExternal = data.liveUrl && data.liveUrl.startsWith('http');
+        modalLiveLink.href = data.liveUrl || '#contact';
+        modalLiveLink.querySelector('span').textContent = isExternal ? 'Open Live Store' : data.liveLabel;
+        if (isExternal) {
+          modalLiveLink.setAttribute('target', '_blank');
+          modalLiveLink.setAttribute('rel', 'noopener noreferrer');
+        } else {
+          modalLiveLink.removeAttribute('target');
+          modalLiveLink.removeAttribute('rel');
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        modalCloseBtn.focus();
+      };
+
+      const closeCaseStudy = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+        if (lastFocusedTrigger) lastFocusedTrigger.focus();
+      };
+
+      document.querySelectorAll('[data-case-study]').forEach((btn) => {
+        btn.addEventListener('click', () => openCaseStudy(btn.dataset.caseStudy, btn));
+      });
+
+      modalLiveLink?.addEventListener('click', () => {
+        if (!modalLiveLink.getAttribute('href')?.startsWith('http')) {
+          closeCaseStudy();
+        }
+      });
+
+      modalBackdrop?.addEventListener('click', closeCaseStudy);
+      modalCloseBtn?.addEventListener('click', closeCaseStudy);
+      modalDoneBtn?.addEventListener('click', closeCaseStudy);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeCaseStudy();
+        }
+      });
+
+      // 5. Scroll Reveal Animations
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // 6. Active Navigation Scroll-Spy
+      const navLinks = document.querySelectorAll('[data-nav-link]');
+      const sections = ['services', 'work', 'process', 'why-me']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && sections.length) {
+        const spyObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                navLinks.forEach((link) => {
+                  const active = link.getAttribute('href') === `#${id}`;
+                  link.classList.toggle('text-white', active);
+                  link.classList.toggle('bg-white/[0.06]', active);
+                  link.classList.toggle('text-slate-400', !active);
+                });
+              }
+            });
+          },
+          { rootMargin: '-40% 0px -50% 0px' }
+        );
+        sections.forEach((sec) => spyObserver.observe(sec));
+      }
+    });
+  </script>
+</body>
+</html>
