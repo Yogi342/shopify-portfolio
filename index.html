@@ -606,16 +606,163 @@
           <div>
             <p class="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-400">Selected Case Studies</p>
             <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Real D2C Fashion Stores Built to Convert
+              Real D2C Stores Built to Convert
             </h2>
           </div>
           <p class="max-w-md text-sm leading-relaxed text-slate-400">
-            Hands-on experience building and optimizing real D2C apparel brands—from storefront UX to conversion tracking.
+            Hands-on experience building and optimizing real D2C brands across Shopify Liquid themes and headless React/Hydrogen storefronts.
           </p>
         </div>
 
-        <!-- Side-by-Side Interactive Cards -->
+        <!-- Case Study Cards Grid -->
         <div class="grid gap-7 lg:grid-cols-2">
+          <!-- Featured Live Project: PAWORA -->
+          <article class="reveal glass-card glass-card-hover group rounded-3xl p-6 sm:p-7 lg:col-span-2">
+            <div class="grid items-center gap-7 lg:grid-cols-12">
+              <!-- Left: Real Live Storefront Screenshot Preview -->
+              <div class="lg:col-span-7">
+                <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#090B10]">
+                  <div class="flex items-center justify-between border-b border-white/8 bg-[#12151E]/95 px-4 py-2.5">
+                    <div class="flex items-center gap-1.5">
+                      <span class="h-2.5 w-2.5 rounded-full bg-rose-500/70"></span>
+                      <span class="h-2.5 w-2.5 rounded-full bg-amber-400/70"></span>
+                      <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/70"></span>
+                    </div>
+                    <a
+                      href="https://pawora-umber.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-[11px] font-medium tracking-wide text-slate-300 transition-colors hover:text-emerald-300"
+                    >
+                      pawora-umber.vercel.app
+                    </a>
+                    <span class="inline-flex items-center gap-1.5 rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                      <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                      LIVE
+                    </span>
+                  </div>
+
+                  <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#0E1118]">
+                    <img
+                      id="pawora-preview-img"
+                      src="./assets/pawora/live-home.png"
+                      alt="PAWORA live headless Shopify pet enrichment storefront screenshot"
+                      class="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
+                    />
+                    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#090B10]/85 via-[#090B10]/25 to-transparent"></div>
+                    <div class="pointer-events-none absolute bottom-3 left-3 flex items-center gap-2 rounded-lg border border-white/15 bg-[#090B10]/80 px-3 py-1.5 backdrop-blur-md">
+                      <span id="pawora-preview-tag" class="text-[9px] font-semibold uppercase tracking-wider text-emerald-300">LIVE CAPTURE</span>
+                      <span class="text-white/25">·</span>
+                      <span id="pawora-preview-caption" class="text-[11px] font-medium text-white">Storefront Home &amp; Hero</span>
+                    </div>
+                  </div>
+
+                  <!-- Interactive Live Screenshot Switcher -->
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/8 bg-[#12151E]/95 px-3 py-2">
+                    <span class="text-[10px] font-medium text-slate-400">Live Screens:</span>
+                    <div class="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        data-gallery-project="pawora"
+                        data-gallery-index="0"
+                        aria-label="Preview PAWORA Live Home"
+                        class="gallery-thumb h-8 w-12 overflow-hidden rounded-md ring-2 ring-emerald-400 transition-all focus:outline-none"
+                      >
+                        <img src="./assets/pawora/live-home.png" alt="PAWORA Home live screenshot" class="h-full w-full object-cover object-top" />
+                      </button>
+                      <button
+                        type="button"
+                        data-gallery-project="pawora"
+                        data-gallery-index="1"
+                        aria-label="Preview PAWORA Live Product Page"
+                        class="gallery-thumb h-8 w-12 overflow-hidden rounded-md opacity-60 ring-1 ring-white/15 transition-all hover:opacity-100 focus:outline-none"
+                      >
+                        <img src="./assets/pawora/live-pdp.png" alt="PAWORA PDP live screenshot" class="h-full w-full object-cover object-top" />
+                      </button>
+                      <button
+                        type="button"
+                        data-gallery-project="pawora"
+                        data-gallery-index="2"
+                        aria-label="Preview PAWORA Live Collection Page"
+                        class="gallery-thumb h-8 w-12 overflow-hidden rounded-md opacity-60 ring-1 ring-white/15 transition-all hover:opacity-100 focus:outline-none"
+                      >
+                        <img src="./assets/pawora/live-collection.png" alt="PAWORA Collection live screenshot" class="h-full w-full object-cover object-top" />
+                      </button>
+                      <button
+                        type="button"
+                        data-gallery-project="pawora"
+                        data-gallery-index="3"
+                        aria-label="Preview PAWORA Vet Science Page"
+                        class="gallery-thumb h-8 w-12 overflow-hidden rounded-md opacity-60 ring-1 ring-white/15 transition-all hover:opacity-100 focus:outline-none"
+                      >
+                        <img src="./assets/pawora/live-science.png" alt="PAWORA Vet Science live screenshot" class="h-full w-full object-cover object-top" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Project Details & Live Links -->
+              <div class="flex flex-col justify-between lg:col-span-5">
+                <div>
+                  <div class="mb-3 flex flex-wrap gap-2">
+                    <span class="rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">Shopify Headless</span>
+                    <span class="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-slate-300">React 19 &amp; TS</span>
+                    <span class="rounded-lg border border-indigo-500/25 bg-indigo-500/10 px-2.5 py-1 text-xs font-medium text-indigo-300">CRO &amp; Cart Drawer</span>
+                  </div>
+
+                  <h3 class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">PAWORA</h3>
+                  <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                    Built a headless Shopify pet-enrichment storefront with React 19, strict TypeScript, and Tailwind v4—featuring bundle/subscribe pricing, free-shipping progress cart drawer, 1-click upsells, and Vercel Speed Insights.
+                  </p>
+
+                  <div class="mt-5 grid grid-cols-2 gap-2.5 text-xs">
+                    <div class="rounded-xl border border-white/8 bg-[#090B10]/80 px-3 py-2.5">
+                      <p class="font-semibold text-white">Bundle &amp; Subscribe</p>
+                      <p class="mt-0.5 text-[11px] text-slate-400">Save 15% / 20% PDP selector</p>
+                    </div>
+                    <div class="rounded-xl border border-white/8 bg-[#090B10]/80 px-3 py-2.5">
+                      <p class="font-semibold text-white">Slide-Out Cart</p>
+                      <p class="mt-0.5 text-[11px] text-slate-400">Free shipping bar &amp; upsell</p>
+                    </div>
+                    <div class="rounded-xl border border-white/8 bg-[#090B10]/80 px-3 py-2.5">
+                      <p class="font-semibold text-white">Storefront GraphQL</p>
+                      <p class="mt-0.5 text-[11px] text-slate-400">Typed catalog + Liquid theme</p>
+                    </div>
+                    <div class="rounded-xl border border-white/8 bg-[#090B10]/80 px-3 py-2.5">
+                      <p class="font-semibold text-white">Mobile Sticky ATC</p>
+                      <p class="mt-0.5 text-[11px] text-slate-400">IntersectionObserver bar</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-white/8 pt-5">
+                  <a
+                    href="https://pawora-umber.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-semibold text-slate-950 shadow-glowEmerald transition-all hover:bg-emerald-400"
+                  >
+                    <span>Visit Live Site</span>
+                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                  <button
+                    type="button"
+                    data-case-study="pawora"
+                    class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-white transition-all hover:border-emerald-400/50 hover:bg-emerald-500/15 hover:text-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                  >
+                    <span>Case Study Details</span>
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
           <!-- Project 1: WE4U CLOTHING -->
           <article class="reveal glass-card glass-card-hover group flex flex-col overflow-hidden rounded-3xl p-6 sm:p-7">
             <!-- Realistic Browser Storefront Preview with Real WE4U Photos -->
@@ -1189,6 +1336,48 @@
     const SITE_CONFIG = {
       upworkUrl: 'https://www.upwork.com/freelancers/~01d93b1e75acaf0d88', // Upwork profile link
       projects: {
+        pawora: {
+          badge: 'Live Headless Shopify Storefront',
+          title: 'PAWORA',
+          summary:
+            'A headless Shopify pet-enrichment storefront engineered with React 19, Vite 6, strict TypeScript (zero any), and Tailwind CSS v4—paired with Shopify Liquid theme architecture and Vercel Speed Insights.',
+          deliverables: [
+            'Slide-out Cart Drawer with live Free Shipping bar (₹999+) & 1-click upsell card',
+            'High-converting PDP with Size/Flavor swatches & Buy 2 (-15%) / Subscribe (-20%) plans',
+            'Mobile Sticky Add-to-Cart bar powered by IntersectionObserver',
+            'Multi-route storefront (Home, Collections, PDP, Vet Science, Policies) + Storefront GraphQL types',
+          ],
+          tags: ['Shopify Headless', 'React 19', 'TypeScript', 'Tailwind v4', 'Liquid Theme', 'Vercel'],
+          outcome: 'Result: Fast, CRO-engineered D2C storefront live on Vercel with full Core Web Vitals tracking.',
+          liveUrl: 'https://pawora-umber.vercel.app/',
+          liveLabel: 'Visit Live Site',
+          gallery: [
+            {
+              src: './assets/pawora/live-home.png',
+              tag: 'LIVE CAPTURE',
+              caption: 'Storefront Home & Hero',
+              position: 'object-top',
+            },
+            {
+              src: './assets/pawora/live-pdp.png',
+              tag: 'HIGH-CONVERTING PDP',
+              caption: 'Swatches, Bundle & Subscribe Selector',
+              position: 'object-top',
+            },
+            {
+              src: './assets/pawora/live-collection.png',
+              tag: 'CATALOG & FILTERS',
+              caption: 'All Pet Enrichment Gear Grid',
+              position: 'object-top',
+            },
+            {
+              src: './assets/pawora/live-science.png',
+              tag: 'BRAND TRUST',
+              caption: 'Vet Science & Lab Standards Page',
+              position: 'object-top',
+            },
+          ],
+        },
         we4u: {
           badge: 'Shopify OS 2.0 · D2C Fashion',
           title: 'WE4U CLOTHING',
@@ -1372,7 +1561,7 @@
         if (tagEl) tagEl.textContent = slide.tag;
         if (captionEl) captionEl.textContent = slide.caption;
 
-        const activeRing = projectKey === 'we4u' ? 'ring-emerald-400' : 'ring-indigo-400';
+        const activeRing = projectKey === 'crush' ? 'ring-indigo-400' : 'ring-emerald-400';
         document.querySelectorAll(`[data-gallery-project="${projectKey}"]`).forEach((btn) => {
           const isCurrent = Number(btn.dataset.galleryIndex) === index;
           btn.classList.toggle('ring-2', isCurrent);
