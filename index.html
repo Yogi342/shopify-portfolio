@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yogesh — Shopify &amp; Hydrogen Developer</title>
+  <title>Yogesh — Shopify, Hydrogen &amp; Custom Web Developer</title>
   <meta
     name="description"
-    content="Shopify & Hydrogen Developer (Liquid, React, TypeScript) building fast, high-converting D2C storefronts, custom themes, and conversion tracking."
+    content="Shopify, Hydrogen & Custom Web Developer building fast, high-converting D2C storefronts and custom websites across Fashion, Real Estate, Café, Coaching, Photography, and SaaS."
   />
 
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
@@ -187,6 +187,10 @@
   </style>
 </head>
 <body class="min-h-screen bg-[#090B10] text-slate-100 selection:bg-emerald-500/30 selection:text-emerald-200">
+  <!-- Top Scroll Progress Bar -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2.5px] bg-transparent" aria-hidden="true">
+    <div id="scroll-progress-fill" class="h-full w-0 bg-gradient-to-r from-emerald-400 via-teal-400 to-indigo-500 transition-[width] duration-100"></div>
+  </div>
 
   <!-- Ambient Background Glows -->
   <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
@@ -211,7 +215,7 @@
         </span>
         <div class="leading-tight">
           <span class="block font-display text-sm font-bold tracking-tight text-white">Yogesh</span>
-          <span class="block text-[11px] font-medium text-slate-400">Shopify &amp; Hydrogen Dev</span>
+          <span class="block text-[11px] font-medium text-slate-400">Shopify &amp; Custom Web Dev</span>
         </div>
       </a>
 
@@ -278,17 +282,17 @@
               <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
               <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
             </span>
-            <span>Available for New Shopify Projects</span>
+            <span id="hero-role-typewriter" class="min-w-[210px] text-left">Shopify &amp; Hydrogen Developer</span>
           </div>
 
           <!-- Bold Headline -->
           <h1 class="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.75rem] lg:leading-[1.08]">
-            I Build Fast, High-Converting <span class="text-gradient">Shopify &amp; Hydrogen</span> Stores.
+            I Build Fast, High-Converting <span class="text-gradient">Shopify &amp; Custom</span> Websites.
           </h1>
 
           <!-- Subheadline -->
           <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            Shopify Developer (Liquid, React, TypeScript) with hands-on experience building real D2C fashion brands. Clean code, mobile-first UX, and tracking that converts.
+            Shopify &amp; Full-Stack Web Developer with hands-on experience building real D2C brands and custom websites across Real Estate, Coaching, Café, Fashion, Photography, and SaaS.
           </p>
 
           <!-- Two Primary CTA Buttons -->
@@ -318,9 +322,9 @@
           <div class="mt-12 flex flex-wrap items-center justify-center gap-2.5 text-xs text-slate-400">
             <span class="rounded-lg border border-white/8 bg-[#12151E]/70 px-3 py-1.5 font-medium text-slate-300">Shopify Liquid</span>
             <span class="rounded-lg border border-white/8 bg-[#12151E]/70 px-3 py-1.5 font-medium text-slate-300">Hydrogen &amp; Oxygen</span>
-            <span class="rounded-lg border border-white/8 bg-[#12151E]/70 px-3 py-1.5 font-medium text-slate-300">React &amp; TypeScript</span>
-            <span class="rounded-lg border border-white/8 bg-[#12151E]/70 px-3 py-1.5 font-medium text-slate-300">Meta CAPI &amp; Pixel</span>
-            <span class="rounded-lg border border-white/8 bg-[#12151E]/70 px-3 py-1.5 font-medium text-slate-300">Klaviyo Flows</span>
+            <span class="rounded-lg border border-white/8 bg-[#12151E]/70 px-3 py-1.5 font-medium text-slate-300">React &amp; Next.js</span>
+            <span class="rounded-lg border border-white/8 bg-[#12151E]/70 px-3 py-1.5 font-medium text-slate-300">Webflow &amp; WordPress</span>
+            <span class="rounded-lg border border-white/8 bg-[#12151E]/70 px-3 py-1.5 font-medium text-slate-300">Klaviyo &amp; Meta CAPI</span>
           </div>
         </div>
       </div>
@@ -904,17 +908,27 @@
                   <span class="h-2.5 w-2.5 rounded-full bg-amber-400/70"></span>
                   <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/70"></span>
                 </div>
-                <span class="text-[11px] font-medium tracking-wide text-slate-400">crush-clothing · hydrogen + shopify</span>
-                <span class="rounded bg-indigo-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-300">HYDROGEN</span>
+                <a
+                  href="https://crushclothing.co/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[11px] font-medium tracking-wide text-slate-300 transition-colors hover:text-indigo-300"
+                >
+                  crushclothing.co
+                </a>
+                <span class="inline-flex items-center gap-1.5 rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                  LIVE
+                </span>
               </div>
 
               <!-- Real Photo Showcase + Live Signals Overlay -->
               <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#0E1118]">
                 <img
                   id="crush-preview-img"
-                  src="./assets/crush/hero-banner.jpg"
-                  alt="Crush Clothing Shopify Hydrogen storefront preview"
-                  class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                  src="./assets/sites/crush.png"
+                  alt="Crush Clothing live Shopify Hydrogen storefront screenshot"
+                  class="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
                 />
                 <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090B10] via-[#090B10]/30 to-black/30"></div>
 
@@ -932,8 +946,8 @@
 
                 <!-- Bottom Left Editorial Caption -->
                 <div class="pointer-events-none absolute bottom-3 left-3 max-w-[56%] rounded-xl border border-white/12 bg-[#090B10]/80 p-3 backdrop-blur-md">
-                  <span id="crush-preview-tag" class="block text-[9px] font-semibold uppercase tracking-[0.18em] text-indigo-300">SS26 DROP 01</span>
-                  <p id="crush-preview-caption" class="mt-0.5 font-display text-xs font-bold text-white sm:text-sm">Urban Editorial Lookbook</p>
+                  <span id="crush-preview-tag" class="block text-[9px] font-semibold uppercase tracking-[0.18em] text-indigo-300">LIVE CAPTURE</span>
+                  <p id="crush-preview-caption" class="mt-0.5 font-display text-xs font-bold text-white sm:text-sm">crushclothing.co Storefront</p>
                   <p class="mt-0.5 text-[10px] text-slate-300">LivingRack · Size Advisor · GSAP</p>
                 </div>
 
@@ -955,21 +969,30 @@
 
               <!-- Interactive Real Photo Switcher Strip -->
               <div class="flex items-center justify-between gap-2 border-t border-white/8 bg-[#12151E]/90 px-3 py-2">
-                <span class="text-[10px] font-medium text-slate-400">Preview Drop:</span>
+                <span class="text-[10px] font-medium text-slate-400">Live &amp; Drop:</span>
                 <div class="flex items-center gap-1.5">
                   <button
                     type="button"
                     data-gallery-project="crush"
                     data-gallery-index="0"
+                    aria-label="Preview Crush Live Storefront"
+                    class="gallery-thumb h-8 w-10 overflow-hidden rounded-md ring-2 ring-indigo-400 transition-all focus:outline-none"
+                  >
+                    <img src="./assets/sites/crush.png" alt="Crush Live Site thumbnail" class="h-full w-full object-cover object-top" />
+                  </button>
+                  <button
+                    type="button"
+                    data-gallery-project="crush"
+                    data-gallery-index="1"
                     aria-label="Preview Crush Tokyo Hero Look"
-                    class="gallery-thumb h-8 w-8 overflow-hidden rounded-md ring-2 ring-indigo-400 transition-all focus:outline-none"
+                    class="gallery-thumb h-8 w-8 overflow-hidden rounded-md opacity-60 ring-1 ring-white/15 transition-all hover:opacity-100 focus:outline-none"
                   >
                     <img src="./assets/crush/hero-banner.jpg" alt="Crush Hero Look thumbnail" class="h-full w-full object-cover" />
                   </button>
                   <button
                     type="button"
                     data-gallery-project="crush"
-                    data-gallery-index="1"
+                    data-gallery-index="2"
                     aria-label="Preview Crush Signature Hoodie"
                     class="gallery-thumb h-8 w-8 overflow-hidden rounded-md opacity-60 ring-1 ring-white/15 transition-all hover:opacity-100 focus:outline-none"
                   >
@@ -978,7 +1001,7 @@
                   <button
                     type="button"
                     data-gallery-project="crush"
-                    data-gallery-index="2"
+                    data-gallery-index="3"
                     aria-label="Preview Crush Technical Puffer"
                     class="gallery-thumb h-8 w-8 overflow-hidden rounded-md opacity-60 ring-1 ring-white/15 transition-all hover:opacity-100 focus:outline-none"
                   >
@@ -987,7 +1010,7 @@
                   <button
                     type="button"
                     data-gallery-project="crush"
-                    data-gallery-index="3"
+                    data-gallery-index="4"
                     aria-label="Preview Crush Studio Portrait"
                     class="gallery-thumb h-8 w-8 overflow-hidden rounded-md opacity-60 ring-1 ring-white/15 transition-all hover:opacity-100 focus:outline-none"
                   >
@@ -1010,21 +1033,149 @@
               Engineered a headless Shopify Hydrogen + React storefront with interactive LivingRack &amp; Size Advisor components alongside verified Meta Pixel/CAPI and Klaviyo flows.
             </p>
 
-            <!-- Action Button -->
-            <div class="mt-6 flex items-center justify-between border-t border-white/8 pt-5">
-              <span class="text-xs font-medium text-slate-400">Hydrogen · React · Growth Stack</span>
+            <!-- Action Buttons -->
+            <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-white/8 pt-5">
+              <a
+                href="https://crushclothing.co/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-500 px-4 py-2.5 text-xs font-semibold text-white shadow-glowIndigo transition-all hover:bg-indigo-400"
+              >
+                <span>Visit Live Site</span>
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
               <button
                 type="button"
                 data-case-study="crush"
-                class="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-white transition-all group-hover:border-indigo-400/50 group-hover:bg-indigo-500/15 group-hover:text-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-white transition-all group-hover:border-indigo-400/50 group-hover:bg-indigo-500/15 group-hover:text-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-400"
               >
-                <span>View Live / Details</span>
+                <span>Case Study Details</span>
                 <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                   <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
                 </svg>
               </button>
             </div>
           </article>
+        </div>
+
+        <!-- =========================================================
+             CLIENT WEBSITES DIRECTORY (Category & Platform Filterable)
+             ========================================================= -->
+        <div id="client-directory" class="mt-20 border-t border-white/8 pt-16">
+          <div class="reveal mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400">Live Portfolio Directory</p>
+              <h3 class="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                Client Websites by Industry &amp; Stack
+              </h3>
+              <p class="mt-2 max-w-2xl text-sm text-slate-400">
+                Browse live client builds organized by platform (<span class="text-emerald-300 font-medium">Shopify</span> vs. <span class="text-indigo-300 font-medium">Custom Builds</span>) and industry vertical.
+              </p>
+            </div>
+            <div class="inline-flex items-center gap-2 self-start rounded-full border border-white/10 bg-[#12151E]/90 px-3.5 py-1.5 text-xs font-medium text-slate-300 md:self-auto">
+              <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+              <span id="directory-count">Showing 15 of 15 live websites · 4 Shopify · 11 Custom Builds</span>
+            </div>
+          </div>
+
+          <!-- Summary Stats Strip -->
+          <div class="reveal mb-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div class="glass-card rounded-2xl px-4 py-3.5">
+              <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Live Websites</p>
+              <p class="mt-1 font-display text-2xl font-bold text-white">15<span class="ml-1 text-xs font-medium text-emerald-400">+3 Featured</span></p>
+            </div>
+            <div class="glass-card rounded-2xl px-4 py-3.5 border-emerald-500/20">
+              <p class="text-[11px] font-medium uppercase tracking-wider text-emerald-300/80">Shopify Stores</p>
+              <p class="mt-1 font-display text-2xl font-bold text-emerald-300">04 <span class="text-xs font-normal text-slate-400">D2C Brands</span></p>
+            </div>
+            <div class="glass-card rounded-2xl px-4 py-3.5 border-indigo-500/20">
+              <p class="text-[11px] font-medium uppercase tracking-wider text-indigo-300/80">Custom Builds</p>
+              <p class="mt-1 font-display text-2xl font-bold text-indigo-300">11 <span class="text-xs font-normal text-slate-400">Webflow · WP · Next</span></p>
+            </div>
+            <div class="glass-card rounded-2xl px-4 py-3.5">
+              <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Industries</p>
+              <p class="mt-1 font-display text-2xl font-bold text-white">07 <span class="text-xs font-normal text-slate-400">Verticals</span></p>
+            </div>
+          </div>
+
+          <!-- Filter Controls: Search + Platform + Industry Category -->
+          <div class="reveal mb-8 space-y-3.5 rounded-2xl border border-white/10 bg-[#12151E]/85 p-4 backdrop-blur-md sm:p-5">
+            <!-- Top Row: Search + Platform Filter -->
+            <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Platform:</span>
+                <button type="button" data-platform-filter="all" class="platform-filter-btn rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-1.5 text-xs font-semibold text-emerald-300 shadow-glowEmerald transition-all">
+                  All Platforms (15)
+                </button>
+                <button type="button" data-platform-filter="shopify" class="platform-filter-btn rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium text-slate-300 transition-all hover:border-emerald-500/35 hover:text-white">
+                  Shopify (4)
+                </button>
+                <button type="button" data-platform-filter="custom" class="platform-filter-btn rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium text-slate-300 transition-all hover:border-indigo-500/35 hover:text-white">
+                  Custom Builds (11)
+                </button>
+              </div>
+
+              <!-- Instant Search Input -->
+              <div class="relative w-full lg:w-72">
+                <svg class="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                </svg>
+                <input
+                  id="directory-search"
+                  type="search"
+                  placeholder="Search brand, stack, or industry..."
+                  aria-label="Search client websites"
+                  class="w-full rounded-xl border border-white/10 bg-[#090B10]/90 py-2 pr-3 pl-9 text-xs text-white placeholder-slate-500 transition-colors focus:border-emerald-400/60 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <!-- Industry Category Filter -->
+            <div class="flex flex-wrap items-center gap-2 border-t border-white/8 pt-3.5">
+              <span class="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Category:</span>
+              <button type="button" data-category-filter="all" class="category-filter-btn rounded-xl border border-indigo-500/40 bg-indigo-500/15 px-3 py-1.5 text-xs font-semibold text-indigo-300 transition-all">
+                All Categories (15)
+              </button>
+              <button type="button" data-category-filter="fashion-jewelry" class="category-filter-btn rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-300 transition-all hover:border-white/25 hover:text-white">
+                Fashion &amp; Jewelry (3)
+              </button>
+              <button type="button" data-category-filter="cafe-food" class="category-filter-btn rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-300 transition-all hover:border-white/25 hover:text-white">
+                Café &amp; Food (1)
+              </button>
+              <button type="button" data-category-filter="real-estate" class="category-filter-btn rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-300 transition-all hover:border-white/25 hover:text-white">
+                Real Estate &amp; Finance (2)
+              </button>
+              <button type="button" data-category-filter="home-living" class="category-filter-btn rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-300 transition-all hover:border-white/25 hover:text-white">
+                Home &amp; Living (2)
+              </button>
+              <button type="button" data-category-filter="coaching-events" class="category-filter-btn rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-300 transition-all hover:border-white/25 hover:text-white">
+                Coaching &amp; Events (4)
+              </button>
+              <button type="button" data-category-filter="photography" class="category-filter-btn rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-300 transition-all hover:border-white/25 hover:text-white">
+                Photography &amp; Creative (2)
+              </button>
+              <button type="button" data-category-filter="ai-saas" class="category-filter-btn rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-300 transition-all hover:border-white/25 hover:text-white">
+                AI &amp; SaaS (1)
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Client Websites Grid -->
+          <div id="client-websites-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+          <!-- Empty Filter State -->
+          <div id="directory-empty" class="hidden rounded-2xl border border-white/10 bg-[#12151E]/60 p-8 text-center">
+            <p class="text-sm font-medium text-slate-300">No websites match that platform &amp; category combination.</p>
+            <button
+              type="button"
+              id="reset-directory-filters"
+              class="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/15 px-4 py-2 text-xs font-semibold text-emerald-300 transition-all hover:bg-emerald-500/25"
+            >
+              Reset Filters
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -1195,15 +1346,15 @@
             </span>
 
             <h2 class="mt-5 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Ready to upgrade your Shopify store?
+              Ready to launch or upgrade your website?
             </h2>
 
             <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-              Whether you need a high-converting redesign, custom Liquid/Hydrogen engineering, or verified Pixel &amp; Klaviyo tracking—let’s map out your next steps.
+              Whether you need a high-converting Shopify/Hydrogen store or a custom website for Real Estate, Coaching, Café, or SaaS—let’s map out your next steps.
             </p>
 
             <!-- Easy-to-edit CTA Link (managed in SITE_CONFIG at the bottom or directly via href) -->
-            <div class="mt-8 flex items-center justify-center">
+            <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
                 id="cta-upwork"
                 href="https://www.upwork.com/freelancers/~01d93b1e75acaf0d88"
@@ -1216,6 +1367,16 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
               </a>
+              <button
+                type="button"
+                id="copy-upwork-btn"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-6 py-4 text-sm font-semibold text-white transition-all hover:border-indigo-400/50 hover:bg-indigo-500/15 sm:w-auto"
+              >
+                <svg class="h-4 w-4 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Upwork Link</span>
+              </button>
             </div>
           </div>
         </div>
@@ -1223,10 +1384,22 @@
     </section>
   </main>
 
+  <!-- Floating Back-to-Top Button -->
+  <button
+    id="back-to-top-btn"
+    type="button"
+    aria-label="Scroll back to top"
+    class="pointer-events-none fixed right-5 bottom-5 z-40 inline-flex h-11 w-11 translate-y-4 items-center justify-center rounded-2xl border border-white/15 bg-[#12151E]/90 text-emerald-300 opacity-0 shadow-lg backdrop-blur-md transition-all duration-300 hover:border-emerald-400/60 hover:bg-emerald-500/20 focus:outline-none"
+  >
+    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
   <!-- Footer -->
   <footer class="border-t border-white/6 py-8">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
-      <p>&copy; <span id="current-year"></span> Yogesh · Shopify &amp; Hydrogen Developer</p>
+      <p>&copy; <span id="current-year"></span> Yogesh · Shopify, Hydrogen &amp; Custom Web Developer</p>
       <div class="flex items-center gap-5">
         <a href="#services" class="transition-colors hover:text-slate-300">Services</a>
         <a href="#work" class="transition-colors hover:text-slate-300">Work</a>
@@ -1433,9 +1606,15 @@
           ],
           tags: ['Shopify Hydrogen', 'React & TypeScript', 'GSAP', 'Klaviyo & Pixel', 'Meta CAPI'],
           outcome: 'Result: Sub-second headless UX paired with verified ad attribution & email automation.',
-          liveUrl: '#contact', // <-- Replace with live CRUSH store URL (e.g., https://crushclothing.in)
-          liveLabel: 'Discuss a Similar Build',
+          liveUrl: 'https://crushclothing.co/',
+          liveLabel: 'Visit Live Site',
           gallery: [
+            {
+              src: './assets/sites/crush.png',
+              tag: 'LIVE CAPTURE',
+              caption: 'crushclothing.co Storefront',
+              position: 'object-top',
+            },
             {
               src: './assets/crush/hero-banner.jpg',
               tag: 'SS26 DROP 01',
@@ -1463,6 +1642,185 @@
           ],
         },
       },
+      clientWebsites: [
+        {
+          name: 'Daisy London Jewellery',
+          url: 'https://www.daisyjewellery.com/',
+          domain: 'daisyjewellery.com',
+          platformType: 'shopify',
+          techLabel: 'Shopify',
+          category: 'fashion-jewelry',
+          categoryLabel: 'Fashion & Jewelry',
+          description: 'Effortless everyday jewellery storefront built on Shopify with rich collection merchandising and fast mobile shopping.',
+          previewImg: './assets/sites/daisyjewellery.png',
+          highlights: ['Jewelry D2C', 'Shopify Storefront', 'Collection UX'],
+        },
+        {
+          name: 'Pallavi Jaipur',
+          url: 'https://www.pallavijaipur.com/',
+          domain: 'pallavijaipur.com',
+          platformType: 'shopify',
+          techLabel: 'Shopify',
+          category: 'fashion-jewelry',
+          categoryLabel: 'Fashion & Jewelry',
+          description: 'Contemporary Indian designer label showcasing artisanal fashion, lookbooks, and global D2C checkout on Shopify.',
+          previewImg: './assets/sites/pallavijaipur.png',
+          highlights: ['Designer Apparel', 'Shopify Theme', 'Global D2C'],
+        },
+        {
+          name: 'Instant Pot',
+          url: 'https://instantpot.com/',
+          domain: 'instantpot.com',
+          platformType: 'shopify',
+          techLabel: 'Shopify',
+          category: 'home-living',
+          categoryLabel: 'Home & Living',
+          description: 'Official D2C kitchen appliances storefront on Shopify featuring multi-category product discovery, recipes, and guides.',
+          previewImg: './assets/sites/instantpot.png',
+          highlights: ['Kitchen Appliances', 'Shopify D2C', 'High-Traffic'],
+        },
+        {
+          name: 'Ceremony Coffee Roasters',
+          url: 'https://ceremonycoffee.com/',
+          domain: 'ceremonycoffee.com',
+          platformType: 'shopify',
+          techLabel: 'Shopify',
+          category: 'cafe-food',
+          categoryLabel: 'Café & Food',
+          description: 'Specialty coffee roaster & café storefront built on Shopify for single-origin blends, espresso gear, and subscriptions.',
+          previewImg: './assets/sites/ceremonycoffee.png',
+          highlights: ['Specialty Café', 'Coffee Subscriptions', 'Shopify'],
+        },
+        {
+          name: 'Dubai Finanz',
+          url: 'https://dubai-finanz.de/',
+          domain: 'dubai-finanz.de',
+          platformType: 'custom',
+          techLabel: 'Custom · Webflow',
+          category: 'real-estate',
+          categoryLabel: 'Real Estate & Finance',
+          description: 'Dubai real estate investment & financing advisory platform engineered for high-intent lead generation and consultation.',
+          previewImg: './assets/sites/dubai-finanz.png',
+          highlights: ['Real Estate Advisory', 'Webflow Custom', 'Lead Funnel'],
+        },
+        {
+          name: 'KARL group gmbh',
+          url: 'https://we-karl.com/',
+          domain: 'we-karl.com',
+          platformType: 'custom',
+          techLabel: 'Custom · WordPress',
+          category: 'real-estate',
+          categoryLabel: 'Real Estate & Finance',
+          description: 'Property acquisition, sales, and rental showcase for KARL group gmbh with clean architectural presentation.',
+          highlights: ['Property & Rentals', 'WordPress Custom', 'Corporate Web'],
+        },
+        {
+          name: 'Red Edition',
+          url: 'https://rededition.com/en/',
+          domain: 'rededition.com',
+          platformType: 'custom',
+          techLabel: 'Custom · WooCommerce',
+          category: 'home-living',
+          categoryLabel: 'Home & Living',
+          description: 'Parisian designer furniture & interior design storefront powered by WordPress & WooCommerce with editorial lookbooks.',
+          previewImg: './assets/sites/rededition.png',
+          highlights: ['Designer Furniture', 'WooCommerce', 'Multilingual'],
+        },
+        {
+          name: 'Tony Robbins — Inner Circle',
+          url: 'https://www.tonyrobbins.com/programs/inner-circle',
+          domain: 'tonyrobbins.com',
+          platformType: 'custom',
+          techLabel: 'Custom · Next.js',
+          category: 'coaching-events',
+          categoryLabel: 'Coaching & Events',
+          description: 'High-converting program landing experience for Tony Robbins Inner Circle built on a modern Next.js architecture.',
+          previewImg: './assets/sites/tonyrobbins.png',
+          highlights: ['Executive Coaching', 'Next.js', 'Program Page'],
+        },
+        {
+          name: 'Cardone Ventures — 10X360',
+          url: 'https://go.cardoneventures.com/10x360',
+          domain: 'go.cardoneventures.com',
+          platformType: 'custom',
+          techLabel: 'Custom · ClickFunnels',
+          category: 'coaching-events',
+          categoryLabel: 'Coaching & Events',
+          description: 'Conversion-focused 2-day live executive event funnel for Cardone Ventures designed to drive high-ticket registrations.',
+          previewImg: './assets/sites/cardoneventures.png',
+          highlights: ['Live Event Funnel', 'ClickFunnels', 'Conversion UX'],
+        },
+        {
+          name: 'Mastermind Business System',
+          url: 'https://trial.mastermind.com/trial-mbs',
+          domain: 'trial.mastermind.com',
+          platformType: 'custom',
+          techLabel: 'Custom · WordPress Funnel',
+          category: 'coaching-events',
+          categoryLabel: 'Coaching & Events',
+          description: 'Direct-response trial & enrollment funnel for Tony Robbins & Dean Graziosi’s Mastermind Business System.',
+          previewImg: './assets/sites/mastermind.png',
+          highlights: ['Trial Funnel', 'WordPress & Funnel', 'Direct Response'],
+        },
+        {
+          name: 'Closer Academy',
+          url: 'https://closer-academy.de/',
+          domain: 'closer-academy.de',
+          platformType: 'custom',
+          techLabel: 'Custom · WordPress',
+          category: 'coaching-events',
+          categoryLabel: 'Coaching & Events',
+          description: 'German sales & closing training academy website featuring program curriculum, partner network, and AVGS funding info.',
+          highlights: ['Sales Academy', 'WordPress Custom', 'Lead Capture'],
+        },
+        {
+          name: 'Lindsay Adler Photography',
+          url: 'https://lindsayadlerphotography.com/',
+          domain: 'lindsayadlerphotography.com',
+          platformType: 'custom',
+          techLabel: 'Custom · WordPress',
+          category: 'photography',
+          categoryLabel: 'Photography & Creative',
+          description: 'Editorial fashion & beauty photographer portfolio for NYC-based Lindsay Adler showcasing galleries and press features.',
+          previewImg: './assets/sites/lindsayadler.png',
+          highlights: ['Fashion Photography', 'WordPress Custom', 'Visual Portfolio'],
+        },
+        {
+          name: 'Jerry Ghionis Photography',
+          url: 'https://www.jerryghionis.com/',
+          domain: 'jerryghionis.com',
+          platformType: 'custom',
+          techLabel: 'Custom · Kajabi',
+          category: 'photography',
+          categoryLabel: 'Photography & Creative',
+          description: 'Portrait photography education & membership hub built on Kajabi for courses, workshops, and creative training.',
+          previewImg: './assets/sites/jerryghionis.png',
+          highlights: ['Photography Education', 'Kajabi Platform', 'Course Hub'],
+        },
+        {
+          name: 'G-uld',
+          url: 'https://www.g-uld.dk/',
+          domain: 'g-uld.dk',
+          platformType: 'custom',
+          techLabel: 'Custom · Tea Commerce',
+          category: 'fashion-jewelry',
+          categoryLabel: 'Fashion & Jewelry',
+          description: 'Danish plant-dyed yarn, knitwear patterns, and dyeing workshops e-commerce store built on custom Tea Commerce.',
+          highlights: ['Craft & Textiles', 'Tea Commerce (.NET)', 'Workshops'],
+        },
+        {
+          name: 'NAPSYS',
+          url: 'https://www.napsys.ai/',
+          domain: 'napsys.ai',
+          platformType: 'custom',
+          techLabel: 'Custom · Webflow',
+          category: 'ai-saas',
+          categoryLabel: 'AI & SaaS',
+          description: 'Agentic AI platform for the CFO stack & ERP modernization, built on Webflow with crisp enterprise B2B positioning.',
+          previewImg: './assets/sites/napsys.png',
+          highlights: ['Agentic AI', 'Enterprise FinTech', 'Webflow Custom'],
+        },
+      ],
     };
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -1708,6 +2066,355 @@
         if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
           closeCaseStudy();
         }
+      });
+
+      // 6. Client Websites Directory (Platform + Category Filter)
+      const directoryGrid = document.getElementById('client-websites-grid');
+      const directoryCount = document.getElementById('directory-count');
+      const directoryEmpty = document.getElementById('directory-empty');
+      const resetFiltersBtn = document.getElementById('reset-directory-filters');
+      const platformButtons = Array.from(document.querySelectorAll('[data-platform-filter]'));
+      const categoryButtons = Array.from(document.querySelectorAll('[data-category-filter]'));
+      const directorySearchInput = document.getElementById('directory-search');
+      const allClientSites = SITE_CONFIG.clientWebsites || [];
+
+      let activePlatform = 'all';
+      let activeCategory = 'all';
+      let searchQuery = '';
+
+      const renderClientDirectory = () => {
+        if (!directoryGrid) return;
+
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = allClientSites.filter((site) => {
+          const matchesPlatform = activePlatform === 'all' || site.platformType === activePlatform;
+          const matchesCategory = activeCategory === 'all' || site.category === activeCategory;
+          const matchesSearch =
+            !q ||
+            [site.name, site.domain, site.techLabel, site.categoryLabel, site.description, ...(site.highlights || [])]
+              .join(' ')
+              .toLowerCase()
+              .includes(q);
+          return matchesPlatform && matchesCategory && matchesSearch;
+        });
+
+        const shopifyCount = filtered.filter((s) => s.platformType === 'shopify').length;
+        const customCount = filtered.filter((s) => s.platformType === 'custom').length;
+
+        if (directoryCount) {
+          directoryCount.textContent = `Showing ${filtered.length} of ${allClientSites.length} live websites · ${shopifyCount} Shopify · ${customCount} Custom Builds`;
+        }
+
+        if (filtered.length === 0) {
+          directoryGrid.innerHTML = '';
+          directoryEmpty?.classList.remove('hidden');
+        } else {
+          directoryEmpty?.classList.add('hidden');
+          directoryGrid.innerHTML = filtered
+            .map((site) => {
+              const isShopify = site.platformType === 'shopify';
+              const platformBadgeClass = isShopify
+                ? 'border-emerald-500/35 bg-emerald-500/15 text-emerald-300'
+                : 'border-indigo-500/35 bg-indigo-500/15 text-indigo-300';
+              const cardHoverClass = isShopify
+                ? 'hover:border-emerald-500/35'
+                : 'hover:border-indigo-500/35';
+
+              const categoryGradients = {
+                'fashion-jewelry': 'from-rose-500/20 via-fuchsia-500/10 to-emerald-500/15',
+                'cafe-food': 'from-amber-500/20 via-orange-500/10 to-emerald-500/15',
+                'real-estate': 'from-sky-500/20 via-indigo-500/15 to-cyan-500/10',
+                'home-living': 'from-teal-500/20 via-emerald-500/10 to-indigo-500/15',
+                'coaching-events': 'from-indigo-500/25 via-violet-500/15 to-amber-500/10',
+                'photography': 'from-purple-500/20 via-pink-500/10 to-indigo-500/15',
+                'ai-saas': 'from-cyan-500/20 via-indigo-500/20 to-emerald-500/15',
+              };
+              const gradient = categoryGradients[site.category] || 'from-indigo-500/20 to-emerald-500/15';
+              const initial = site.name.charAt(0).toUpperCase();
+              const faviconUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(site.domain)}&sz=64`;
+
+              return `
+                <article class="glass-card glass-card-hover ${cardHoverClass} group flex flex-col justify-between overflow-hidden rounded-2xl p-5 transition-all duration-300">
+                  <div>
+                    <!-- Mini Browser Preview Frame -->
+                    <div class="relative mb-4 overflow-hidden rounded-xl border border-white/10 bg-[#090B10]">
+                      <div class="flex items-center justify-between border-b border-white/8 bg-[#12151E]/95 px-3 py-2">
+                        <div class="flex items-center gap-1.5">
+                          <span class="h-2 w-2 rounded-full bg-rose-500/75"></span>
+                          <span class="h-2 w-2 rounded-full bg-amber-400/75"></span>
+                          <span class="h-2 w-2 rounded-full bg-emerald-400/75"></span>
+                        </div>
+                        <span class="max-w-[140px] truncate text-[10px] font-medium tracking-wide text-slate-400">${site.domain}</span>
+                        <span class="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-300">
+                          <span class="h-1 w-1 rounded-full bg-emerald-400"></span>
+                          LIVE
+                        </span>
+                      </div>
+
+                      <!-- Live Screenshot or Stylized Brand Preview Canvas -->
+                      ${
+                        site.previewImg
+                          ? `
+                      <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#0E1118]">
+                        <img
+                          src="${site.previewImg}"
+                          alt="${site.name} live website screenshot"
+                          loading="lazy"
+                          class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090B10]/90 via-[#090B10]/20 to-transparent"></div>
+                        <div class="pointer-events-none absolute inset-x-2.5 bottom-2.5 flex items-center justify-between gap-2">
+                          <span class="rounded-md border border-white/15 bg-[#090B10]/80 px-2 py-0.5 text-[10px] font-medium text-slate-200 backdrop-blur-md">
+                            ${site.categoryLabel}
+                          </span>
+                          <span class="rounded-md border px-2 py-0.5 text-[10px] font-semibold backdrop-blur-md ${platformBadgeClass}">
+                            ${site.techLabel}
+                          </span>
+                        </div>
+                      </div>
+                      `
+                          : `
+                      <div class="relative flex aspect-[16/10] flex-col justify-between overflow-hidden bg-gradient-to-br ${gradient} p-3.5">
+                        <div class="bg-grid-pattern pointer-events-none absolute inset-0 opacity-40"></div>
+                        <div class="relative flex items-center justify-between">
+                          <div class="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-[#090B10]/85 shadow-sm backdrop-blur-md">
+                            <img
+                              src="${faviconUrl}"
+                              alt="${site.name} icon"
+                              class="h-5 w-5 object-contain"
+                              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                            />
+                            <span class="hidden font-display text-sm font-bold text-white">${initial}</span>
+                          </div>
+                          <span class="rounded-lg border px-2 py-0.5 text-[10px] font-semibold backdrop-blur-md ${platformBadgeClass}">
+                            ${site.techLabel}
+                          </span>
+                        </div>
+
+                        <!-- Mini UI Skeleton Accent -->
+                        <div class="relative flex items-end justify-between gap-2">
+                          <div class="space-y-1.5">
+                            <span class="inline-block rounded-md border border-white/12 bg-[#090B10]/75 px-2 py-0.5 text-[10px] font-medium text-slate-200 backdrop-blur-md">
+                              ${site.categoryLabel}
+                            </span>
+                          </div>
+                          <div class="flex items-center gap-1 opacity-70 transition-opacity group-hover:opacity-100">
+                            <span class="h-1.5 w-6 rounded-full bg-white/30"></span>
+                            <span class="h-1.5 w-3 rounded-full bg-emerald-400/70"></span>
+                          </div>
+                        </div>
+                      </div>
+                      `
+                      }
+                    </div>
+
+                    <!-- Title & Description -->
+                    <h4 class="font-display text-lg font-bold tracking-tight text-white transition-colors group-hover:text-emerald-300">
+                      ${site.name}
+                    </h4>
+                    <p class="mt-2 line-clamp-3 text-xs leading-relaxed text-slate-300">
+                      ${site.description}
+                    </p>
+
+                    <!-- Highlights -->
+                    <div class="mt-3.5 flex flex-wrap gap-1.5">
+                      ${(site.highlights || [])
+                        .map(
+                          (tag) =>
+                            `<span class="rounded-md border border-white/8 bg-[#090B10]/80 px-2 py-0.5 text-[10px] font-medium text-slate-300">${tag}</span>`
+                        )
+                        .join('')}
+                    </div>
+                  </div>
+
+                  <!-- Card Footer -->
+                  <div class="mt-5 flex items-center justify-between gap-2 border-t border-white/8 pt-3.5">
+                    <span class="text-[11px] font-medium ${isShopify ? 'text-emerald-300/90' : 'text-indigo-300/90'}">
+                      ${isShopify ? 'Shopify Storefront' : 'Custom Architecture'}
+                    </span>
+                    <div class="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        data-copy-url="${site.url}"
+                        title="Copy live URL"
+                        aria-label="Copy ${site.name} URL"
+                        class="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-slate-400 transition-all hover:border-indigo-400/50 hover:bg-indigo-500/15 hover:text-indigo-200"
+                      >
+                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                      </button>
+                      <a
+                        href="${site.url}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.05] px-3.5 py-1.5 text-xs font-semibold text-white transition-all group-hover:border-emerald-400/50 group-hover:bg-emerald-500/15 group-hover:text-emerald-200"
+                      >
+                        <span>Visit Live</span>
+                        <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join('');
+        }
+      };
+
+      const updateFilterButtons = () => {
+        platformButtons.forEach((btn) => {
+          const isActive = btn.dataset.platformFilter === activePlatform;
+          btn.classList.toggle('border-emerald-500/40', isActive);
+          btn.classList.toggle('bg-emerald-500/15', isActive);
+          btn.classList.toggle('text-emerald-300', isActive);
+          btn.classList.toggle('font-semibold', isActive);
+          btn.classList.toggle('border-white/10', !isActive);
+          btn.classList.toggle('bg-white/[0.03]', !isActive);
+          btn.classList.toggle('text-slate-300', !isActive);
+          btn.classList.toggle('font-medium', !isActive);
+        });
+
+        categoryButtons.forEach((btn) => {
+          const isActive = btn.dataset.categoryFilter === activeCategory;
+          btn.classList.toggle('border-indigo-500/40', isActive);
+          btn.classList.toggle('bg-indigo-500/15', isActive);
+          btn.classList.toggle('text-indigo-300', isActive);
+          btn.classList.toggle('font-semibold', isActive);
+          btn.classList.toggle('border-white/10', !isActive);
+          btn.classList.toggle('bg-white/[0.03]', !isActive);
+          btn.classList.toggle('text-slate-300', !isActive);
+          btn.classList.toggle('font-medium', !isActive);
+        });
+      };
+
+      platformButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePlatform = btn.dataset.platformFilter || 'all';
+          updateFilterButtons();
+          renderClientDirectory();
+        });
+      });
+
+      categoryButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.categoryFilter || 'all';
+          updateFilterButtons();
+          renderClientDirectory();
+        });
+      });
+
+      directorySearchInput?.addEventListener('input', (e) => {
+        searchQuery = e.target.value || '';
+        renderClientDirectory();
+      });
+
+      directoryGrid?.addEventListener('click', async (e) => {
+        const copyBtn = e.target.closest('[data-copy-url]');
+        if (!copyBtn) return;
+        const url = copyBtn.getAttribute('data-copy-url');
+        if (!url) return;
+        try {
+          await navigator.clipboard.writeText(url);
+          copyBtn.classList.add('border-emerald-400', 'text-emerald-300', 'bg-emerald-500/20');
+          copyBtn.setAttribute('title', 'Copied!');
+          setTimeout(() => {
+            copyBtn.classList.remove('border-emerald-400', 'text-emerald-300', 'bg-emerald-500/20');
+            copyBtn.setAttribute('title', 'Copy live URL');
+          }, 1500);
+        } catch {}
+      });
+
+      resetFiltersBtn?.addEventListener('click', () => {
+        activePlatform = 'all';
+        activeCategory = 'all';
+        searchQuery = '';
+        if (directorySearchInput) directorySearchInput.value = '';
+        updateFilterButtons();
+        renderClientDirectory();
+      });
+
+      renderClientDirectory();
+
+      // 7. Scroll Progress Bar & Floating Back-to-Top
+      const scrollProgressFill = document.getElementById('scroll-progress-fill');
+      const backToTopBtn = document.getElementById('back-to-top-btn');
+
+      const updateScrollUI = () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (scrollProgressFill) scrollProgressFill.style.width = `${pct}%`;
+
+        if (backToTopBtn) {
+          const visible = scrollTop > 450;
+          backToTopBtn.classList.toggle('opacity-0', !visible);
+          backToTopBtn.classList.toggle('translate-y-4', !visible);
+          backToTopBtn.classList.toggle('pointer-events-none', !visible);
+        }
+      };
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      backToTopBtn?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // 8. Hero Role Typewriter
+      const typewriterEl = document.getElementById('hero-role-typewriter');
+      if (typewriterEl) {
+        const roles = [
+          'Shopify & Hydrogen Developer',
+          'Custom Web & Funnel Architect',
+          'Real Estate & Coaching Web Specialist',
+          'D2C Conversion & Speed Engineer',
+        ];
+        let roleIdx = 0;
+        let charIdx = roles[0].length;
+        let deleting = true;
+
+        const tickTypewriter = () => {
+          const current = roles[roleIdx];
+          if (deleting) {
+            charIdx--;
+            typewriterEl.textContent = current.slice(0, charIdx) || '\u00A0';
+            if (charIdx <= 0) {
+              deleting = false;
+              roleIdx = (roleIdx + 1) % roles.length;
+              setTimeout(tickTypewriter, 250);
+              return;
+            }
+            setTimeout(tickTypewriter, 28);
+          } else {
+            charIdx++;
+            typewriterEl.textContent = current.slice(0, charIdx);
+            if (charIdx >= current.length) {
+              deleting = true;
+              setTimeout(tickTypewriter, 2000);
+              return;
+            }
+            setTimeout(tickTypewriter, 45);
+          }
+        };
+        setTimeout(tickTypewriter, 2200);
+      }
+
+      // 9. One-Click Copy Upwork Link
+      const copyUpworkBtn = document.getElementById('copy-upwork-btn');
+      copyUpworkBtn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(SITE_CONFIG.upworkUrl);
+          const span = copyUpworkBtn.querySelector('span');
+          if (span) {
+            span.textContent = 'Link Copied!';
+            setTimeout(() => {
+              span.textContent = 'Copy Upwork Link';
+            }, 1800);
+          }
+        } catch {}
       });
 
       // 5. Scroll Reveal Animations
